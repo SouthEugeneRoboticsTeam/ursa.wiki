@@ -12,6 +12,8 @@ URSA uses a second kind of driver chip. It handles what signals to send to the m
 
 [a4988 datasheet](https://www.pololu.com/file/0J450/A4988.pdf)
 
+[Good reference for using the a4988 board.](https://lastminuteengineers.com/a4988-stepper-motor-driver-arduino-tutorial/)
+
 [amazon link to 5 for $9.99](https://www.amazon.com/ELEGOO-Stepstick-Stepper-Printer-Robotics/dp/B01GJJGRF2/)
 
 ***
