@@ -4,4 +4,4 @@ Here's a detailed walkthrough of the code: [Code Walkthrough](https://github.com
 
 Here's a diagram of the circuit we use: [Circuit Diagram](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/Circuit-Diagram)
 
-Here's a list of parts for the robot: [Parts List](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/Parts-List)
+Here's a list of parts for the robot: [Parts Overview](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/Parts-Overview)
