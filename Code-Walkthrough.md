@@ -27,6 +27,8 @@ These lines include libraries - code that someone else wrote that we can use to 
 * The `EEPROM` library is used to store settings to memory that isn't erased when the robot is powered off. Unlike normal arduinos, esp32s don't actually have EEPROM memory; this library stores data to a section of flash memory. 
 
 Next, we define some numbers.
+`#define` does a find and replace before the code is compiled. It is good for a number that will never be changed (at least not until you re-upload code)-it doesn't take any RAM memory.
+Other "constants" here are declared as variables since it is possible that someone would
 ```
 #define ROBOT_ID 0  // unique robot ID, sent to DS, and used to name wifi network
 #define MODEL_NO 0  // unique configuration of robot which can be used to identify additional features
