@@ -224,25 +224,21 @@ This line sets the enable pin HIGH disabling the a4988 motor controllers. See th
 This line sets the pin that will be used for reading the voltage of the batteries to input mode.
 
 
-`  pinMode(LEFT_STEP_PIN, OUTPUT);`
+```
+  pinMode(LEFT_STEP_PIN, OUTPUT);
+  pinMode(RIGHT_STEP_PIN, OUTPUT);
+  pinMode(LEFT_DIR_PIN, OUTPUT);
+  pinMode(RIGHT_DIR_PIN, OUTPUT);`
+```
+These lines set the pins for controlling the stepper drivers to the output mode.
 
-`  pinMode(RIGHT_STEP_PIN, OUTPUT);`
-
-`  pinMode(LEFT_DIR_PIN, OUTPUT);`
-
-`  pinMode(RIGHT_DIR_PIN, OUTPUT);`
-
-
-
-`  digitalWrite(LEFT_STEP_PIN, LOW);`
-
-`  digitalWrite(RIGHT_STEP_PIN, LOW);`
-
-`  digitalWrite(LEFT_DIR_PIN, LOW);`
-
-`  digitalWrite(RIGHT_DIR_PIN, LOW);`
-
-
+```
+  digitalWrite(LEFT_STEP_PIN, LOW);`
+  digitalWrite(RIGHT_STEP_PIN, LOW);`
+  digitalWrite(LEFT_DIR_PIN, LOW);`
+  digitalWrite(RIGHT_DIR_PIN, LOW);`
+```
+These lines set the pins for controlling the stepper drivers to the low state, driving them to zero volts. The stepper drivers don't like it if the pins are not always driven to a value.
 
 
 ***
