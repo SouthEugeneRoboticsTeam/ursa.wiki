@@ -10,6 +10,7 @@ There are comments throughout the code (words after //) used to explain some of 
 This code walkthough will start with the `ursa` tab because that's where the main structure of the code is.
 
 ***
+# ursa tab
 
 The program starts by include libraries - code that someone else wrote that we can use to do various functions. 
 * The `PID_v1` library (can be downloaded from [here](https://github.com/br3ttb/Arduino-PID-Library/) or installed using Arduino's library manager) nicely wraps up PID control loops which we use for balancing. Please see the [pid reference](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/PID-reference) page for a more detailed explanation of the pid loops. [PID library reference](https://playground.arduino.cc/Code/PIDLibrary/)
@@ -97,7 +98,7 @@ Next we declare a "mutex," (the name comes from "mutual exclusion"). The code th
 
 ***
 
-`double targetPitch = 0.000;`   what angle the balencing control loop should aim for the robot to be at, the output of the speed control loop
+`double targetPitch = 0.000;`   what angle the balancing control loop should aim for the robot to be at, the output of the speed control loop
 
 `volatile int leftMotorSpeed = 0;`   stepper ticks per second that the left motor is currently doing "[volatile](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/When-to-use-volatile)" because used in an interrupt
 `volatile int rightMotorSpeed = 0;`
@@ -113,6 +114,36 @@ For more details about PID loops, see [this page.](https://github.com/SouthEugen
 doubles `kP_speed`, `kI_speed`, `kD_speed` are fed to the speed PID loop as the Proportional Integral and Derivative constants for the PID loop that controls the speed that the robot tries to drive at.
 
 ***
-declare variables `int16_t accelerationX, accelerationY, accelerationZ, rotationX, rotationY, rotationZ` to hold the raw values for acceleration and rotation read from the MPU6050 orientation sensor.
+declare variables `int16_t accelerationX, accelerationY, accelerationZ, rotationX, rotationY, rotationZ` to hold the raw values for acceleration and rotation read from the MPU6050 orientation sensor. Currently only used internally in orientation code.
 
 declare variables `int32_t rotationOffsetX, rotationOffsetY, rotationOffsetZ` The gyro can get slightly out of calibration so that 0 does not correspond to no rotation. These values are set to the measured offset from zero on start up (see `zeroMPU6050`) and used to cancel out the gyro drift.
+
+`unsigned long lastCalcedMPU6050` is used to store the micros() value of the last orientation read, it is used to integrate gyro data to get rotation.
+
+doubles `rotationDPS_X, rotationDPS_Y, rotationDPS_Z` are set to the rotation in Degrees Per Second around the X, Y, and Z axes, with x left right, y forwards and backwards and z up and down. Currently only used internally in orientation code.
+
+the double `pitch` is calculated in the readMPU6050 function. The forwards backwards pitch of the robot is important for balancing-this is an input to the control loop. negative=tipping forwards, positive=backwards, angle in degrees
+
+***
+
+```
+hw_timer_t *leftStepTimer = NULL;
+hw_timer_t *rightStepTimer = NULL;
+```
+These lines declare timers that will be used to time pulses for the stepper drivers.
+
+***
+
+```
+rmt_config_t leftConfig;
+rmt_item32_t leftItems[1];
+rmt_config_t rightConfig;
+rmt_item32_t rightItems[1];
+```
+These lines hold settings for the RMT feature used to send step pulses to the motor drivers. `rmt_config` holds the configuration for the pulse set in the function setupStepperRMTs. `rmt_item32_t` holds the definition for the timing of the pulse to make.
+
+***
+
+`volatile boolean rightForwardBl = false;`
+`volatile boolean leftForwardBl = false;`
+these booleans are declared for the interrupt function running the stepper motors to use to know whether a direction change is necessary-they record which way the motor was moving. [volatile](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/When-to-use-volatile) because used in an interrupt
