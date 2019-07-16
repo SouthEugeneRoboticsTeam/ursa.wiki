@@ -1,4 +1,4 @@
-_Note To Editors: instead of adding massive comments in the code, put overly detailed explanations here. If it is a more general reference, make a separate page and link to it (like the pid reference)_
+_Note To Editors: instead of adding massive comments in the code, put overly detailed explanations here. If it is a more general reference, make a separate page and link to it (like the PID reference)_
 
 
 **Welcome to an explanation of the code running on the URSA robot!**
@@ -11,18 +11,7 @@ This code walkthough will start with the `ursa` tab because that's where the mai
 
 ***
 
-The code begins with these lines:
-
-```
-#include <PID_v1.h>
-#include <Wire.h>  // scl=22 sda=21
-#include "driver/rmt.h"
-#include <WiFi.h>
-#include <WiFiAP.h>
-#include <WiFiUdp.h>
-#include <EEPROM.h>
-```
-These lines include libraries - code that someone else wrote that we can use to do various functions. 
+The program starts by include libraries - code that someone else wrote that we can use to do various functions. 
 * The `PID_v1` library (can be downloaded from [here](https://github.com/br3ttb/Arduino-PID-Library/) or installed using Arduino's library manager) nicely wraps up PID control loops which we use for balancing. Please see the [pid reference](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/PID-reference) page for a more detailed explanation of the pid loops. [PID library reference](https://playground.arduino.cc/Code/PIDLibrary/)
 * The `Wire` library is used for communicating with the I2C protocol used for the mpu6050 orientation sensor. [Arduino reference page for the wire library](https://www.arduino.cc/en/reference/wire)
 * The `driver/rmt` library provides a way to make pulses of specific lengths (used for the steppers) using a feature of the esp32. [official esp reference page for the rmt library](https://docs.espressif.com/projects/esp-idf/en/latest/api-reference/peripherals/rmt.html), [great example of how to use the rmt library](http://www.buildlog.net/blog/2017/11/esp32-sending-short-pulses-with-the-rmt/)
@@ -81,14 +70,14 @@ The next constants relate to the movement detection code that waits for the robo
 
 ***
 
-`#define maxWifiRecvBufSize 50` defines how large of an array should be declared to recieve data into-set large enough to hold as many bytes as will be sent to the robot (including however many auxiliary values might get sent) but don't take any more memory than necessary.
+`#define maxWifiRecvBufSize 50` defines how large of an array should be declared to receive data into-set large enough to hold as many bytes as will be sent to the robot (including however many auxiliary values might get sent) but don't take any more memory than necessary.
 
 #define maxWifiSendBufSize 50 defines how large of an array should be declared to send data from-set large enough to hold as many bytes as will be sent from the robot (including however many auxiliary values might get sent) but don't take any more memory than necessary.
 
 ***
 
-`byte voltage=0` declares a variable to hold the measured battery voltage. 0 corresponds to 0 volts, 255 corresonds to 13v.
+`byte voltage=0` declares a variable to hold the measured battery voltage. 0 corresponds to 0 volts, 255 corresponds to 13v.
 
 ***
 
-Next we declare a "mutex," something used to keep multiple tasks from trying to access resources at the same time. The code that recieves wifi data runs in one task, but the data needs to be used in another task, so this mutex is used. 
+Next we declare a "mutex," (name from "mutual exclusion"). The code that receives wifi data runs in one task on one processor, and the main control task using input from that data runs in a different task on the other processor. Bad things happen if a variable is being accessed by multiple tasks at once. The mutex is a way for the tasks signal to each other whether they are using a variable.
