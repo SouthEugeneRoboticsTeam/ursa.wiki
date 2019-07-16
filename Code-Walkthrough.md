@@ -1,5 +1,7 @@
 _Note To Editors: instead of adding massive comments in the code, put your overly detailed explanations here. If it is a more general reference, make a separate page and link to it (like the PID reference)_
 
+If you have never programmed Arduino, or if you find a command in this code you don't understand, I recommend checking this great Arduino reference page. You can also always try Googling!
+[https://www.arduino.cc/reference/en/](https://www.arduino.cc/reference/en/)
 
 **Welcome to an explanation of the code running on the URSA robot!**
 
@@ -171,6 +173,8 @@ these booleans are declared for the interrupt function running the stepper motor
 
 `byte auxSendArray[12] = {0}` declares an array for storing extra bytes to send to the DS. If more than 12 bytes will be sent, increase the number in [] or there will be some nasty errors.
 
+`unsigned long lastMessageTimeMillis` is used to record when a wifi message was last received. This is used for making the robot disable if it has gotten no commands for a time interval. millis() which this variable is set to when a message is received returns an unsigned long of how many milliseconds the processor has been running since it turned on.
+
 ***
-***
-***
+
+## `void setup()` put code in the braces after this that you want run once on startup. Great for setting up things.
