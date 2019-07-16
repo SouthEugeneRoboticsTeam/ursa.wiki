@@ -3,7 +3,7 @@ _Note To Editors: instead of adding massive comments in the code, put overly det
 
 **Welcome to an explanation of the code running on the URSA robot!**
 
-The code for the robot is divided into 5 files, so no one tab is too long to easily read. There is the `ursa` tab for all the main code, the `mpu` tab for MPU6050 reading and orientation code, the `saverecall` tab with code for saving and recalling settings to memory, the `stepper` tab with code for running the stepper motors and the `wifi` tab to contain the wifi code.
+The code for the robot is divided into 5 files, to contain related code and avoid a single very long file. There is the `ursa` tab for all the main code, the `mpu` tab for MPU6050 reading and orientation code, the `saverecall` tab with code for saving and recalling settings to memory, the `stepper` tab with code for running the stepper motors and the `wifi` tab for the wifi code.
 
 There are comments throughout the code (words after //) used to explain some of what's happening, though this should be more in depth.
 
@@ -97,3 +97,22 @@ Next we declare a "mutex," (the name comes from "mutual exclusion"). The code th
 
 ***
 
+`double targetPitch = 0.000;`   what angle the balencing control loop should aim for the robot to be at, the output of the speed control loop
+
+`volatile int leftMotorSpeed = 0;`   stepper ticks per second that the left motor is currently doing "[volatile](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/When-to-use-volatile)" because used in an interrupt
+`volatile int rightMotorSpeed = 0;`
+`double motorSpeedVal = 0;`   how much movement in the forwards/backwards direction the motors should move-only one set of control loops is used for balencing, not one for each motor
+`double speedVal = 0;`   how many stepper ticks per second the robot should try to drive at-the input to the speed control loop.
+int turnSpeedVal = 0;`  differential stepper ticks (positive=turn right, negative=turn left)
+
+***
+doubles `kP_angle`, `kI_angle`, `kD_angle` are fed to the angle PID loop as the Proportional Integral and Derivative constants for the PID loop that controls the angle that the robot tries to tilt to.
+
+For more details about PID loops, see [this page.](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/PID-Reference)
+
+doubles `kP_speed`, `kI_speed`, `kD_speed` are fed to the speed PID loop as the Proportional Integral and Derivative constants for the PID loop that controls the speed that the robot tries to drive at.
+
+***
+declare variables `int16_t accelerationX, accelerationY, accelerationZ, rotationX, rotationY, rotationZ` to hold the raw values for acceleration and rotation read from the MPU6050 orientation sensor.
+
+declare variables `int32_t rotationOffsetX, rotationOffsetY, rotationOffsetZ` The gyro can get slightly out of calibration so that 0 does not correspond to no rotation. These values are set to the measured offset from zero on start up (see `zeroMPU6050`) and used to cancel out the gyro drift.
