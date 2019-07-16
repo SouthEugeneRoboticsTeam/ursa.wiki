@@ -266,7 +266,7 @@ Tell the angle PID loop how often to run (in milliseconds) We have to call PID.C
 
 
 
-`  PIDS.SetOutputLimits(-MAX_TIP, MAX_TIP);
+`  PIDS.SetOutputLimits(-MAX_TIP, MAX_TIP);`
 
 
 
