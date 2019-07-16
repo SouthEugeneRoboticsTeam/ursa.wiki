@@ -58,13 +58,16 @@ Other "constants" here are declared as variables since it is possible that someo
 ***
 Next, the pin numbers various components are connected to are defined.
 
-The following lines define STEP pins and DIR pins. STEP pins are used to trigger a step (when rides from LOW to HIGH) whereas DIR pins are used to change the direction at which the motor is driven.
+STEP pins are used to trigger a step (when rides from LOW to HIGH) whereas DIR pins are used to change the direction at which the motor is driven (connected to a4988 driver). 
+The ENS_PIN is wired to both motor driver chips' ENable pins, to turn on and off motors. 
+The esp32 board has a built in led on pin 2, used as a status light. 
+The VOLTAGE_PIN is the pin that is connected to the voltage divider to measure the voltage of the battery. The VOLTAGE_PIN must use ADC1, as ADC2 is incompatible with wifi use.
 ```
 #define LEFT_STEP_PIN GPIO_NUM_32
 #define LEFT_DIR_PIN GPIO_NUM_33
 #define RIGHT_STEP_PIN GPIO_NUM_34
 #define RIGHT_DIR_PIN GPIO_NUM_35
-#define ENS_PIN GPIO_NUM_23  // pin wired to both motor driver chips' ENable pins, to turn on and off motors
+#define ENS_PIN GPIO_NUM_23
 #define LED_BUILTIN 2
 #define VOLTAGE_PIN GPIO_NUM_36  //ADC1 CH0
 ```
