@@ -256,10 +256,10 @@ turn the angle PID loop off. see the pid reference page
 turn the speed PID loop off
 
 `  PIDA.SetSampleTime(1);`
-Tell the angle PID loop how often to run (in milliseconds) We have to call PID.Compute() at least this often. The interval (currently 1 millisecond) needs to be longer than how long long it takes to run loop or the "promise" made to the PID loop about how much to run PID.Compute isn't kept.
+Tell the angle PID loop how often to run (in milliseconds) We have to call `PID.Compute()` at least this often. The interval (currently 1 millisecond) needs to be longer than how long long it takes to run loop or the "promise" made to the PID loop about how much to run `PID.Compute` isn't kept.
 
 `  PIDS.SetSampleTime(1);`
-Tell the angle PID loop how often to run (in milliseconds) We have to call PID.Compute() at least this often.
+Tell the angle PID loop how often to run (in milliseconds) We have to call `PID.Compute()` at least this often.
 
 
 `  PIDA.SetOutputLimits(-MAX_SPEED, MAX_SPEED);`
