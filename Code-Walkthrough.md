@@ -177,8 +177,18 @@ these booleans are declared for the interrupt function running the stepper motor
 
 `byte saverecallState` is sent by the DS to signal what to do about setting and recalling values saved to the robot. Nothing is done if the value is 0. If the value is 1, the values are recalled from memory, and sent to the DS (the DS should make this request on startup to learn what settings the robot is running with). If the value is 2, the robot saves the values to its flash memory. The save (2) command should only be sent by the DS rarely, since flash memory has a limited number of write cycles and (though it's in the hundreds of thousands) writing every time around the loop could quickly add up.
 
+`WiFiUDP Udp;` used for sending messages over wifi
+
+The following lines set up the PID loops. Please see the [PID reference](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/PID-Reference) for details about the PID control loops.
+
+The arguments taken are: `PID(&Input, &Output, &Setpoint, Kp, Ki, Kd, Direction)`
+
+`PID PIDA(&pitch, &motorSpeedVal, &targetPitch, kP_angle, kI_angle, kD_angle, DIRECT);` sets up the PID for controlling robot angle
+
+`PID PIDS(&motorSpeedVal, &targetPitch, &speedVal, kP_speed, kI_angle, kD_angle, DIRECT);` sets up the PID for controlling robot speed
+
 
 
 ***
 
-## `void setup()` put code in the braces after this that you want run once on startup. Great for setting up things.
+### `void setup()` put code in the braces after this that you want run once on startup. Great for setting up things.
