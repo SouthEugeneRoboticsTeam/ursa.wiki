@@ -175,6 +175,10 @@ these booleans are declared for the interrupt function running the stepper motor
 
 `unsigned long lastMessageTimeMillis` is used to record when a wifi message was last received. This is used for making the robot disable if it has gotten no commands for a time interval. millis() which this variable is set to when a message is received returns an unsigned long of how many milliseconds the processor has been running since it turned on.
 
+`byte saverecallState` is sent by the DS to signal what to do about setting and recalling values saved to the robot. Nothing is done if the value is 0. If the value is 1, the values are recalled from memory, and sent to the DS (the DS should make this request on startup to learn what settings the robot is running with). If the value is 2, the robot saves the values to its flash memory. The save (2) command should only be sent by the DS rarely, since flash memory has a limited number of write cycles and (though it's in the hundreds of thousands) writing every time around the loop could quickly add up.
+
+
+
 ***
 
 ## `void setup()` put code in the braces after this that you want run once on startup. Great for setting up things.
