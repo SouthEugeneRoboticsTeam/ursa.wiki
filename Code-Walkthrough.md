@@ -159,8 +159,18 @@ these booleans are declared for the interrupt function running the stepper motor
 
 `volatile byte recvdData[maxWifiRecvBufSize] = {0};`   array to hold data recieved from DS. 
 
-`volatile boolean receivedNewData = false;  // set true when data gotten, set false when parsed
+`volatile boolean receivedNewData = false;   set true when data gotten, set false when parsed. This is used to signal code in the main loop when there is new data to parse from the wifi code.
 
-`volatile byte dataToSend[maxWifiSendBufSize] = {0};  // array to hold data to send to DS.
+`volatile byte dataToSend[maxWifiSendBufSize] = {0};   array to hold data to send to DS.
 
+`byte numAuxRecv` is a variable received from the DS telling how many extra bytes are about to be sent for extra features.
 
+`byte auxRecvArray[12] = {0}` declares an array (and fills it with zeros) for storing bytes sent for extra features from the driverstation. If more than 12 bytes will be sent, increase the number in [] or there will be some nasty errors.
+
+`byte numSendAux` is a variable for how many extra bytes should be sent back to the DS (sensor data)
+
+`byte auxSendArray[12] = {0}` declares an array for storing extra bytes to send to the DS. If more than 12 bytes will be sent, increase the number in [] or there will be some nasty errors.
+
+***
+***
+***
