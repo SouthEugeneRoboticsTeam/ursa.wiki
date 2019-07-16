@@ -1,6 +1,6 @@
 _Note To Editors: instead of adding massive comments in the code, put your overly detailed explanations here. If it is a more general reference, make a separate page and link to it (like the PID reference)_
 
-If you have never programmed Arduino, or if you find a command in this code you don't understand, I recommend checking this great Arduino reference page. You can also always try Googling!
+If you have never programmed Arduino, or if you find a command in this code you don't know about, I recommend checking this great Arduino reference page. You can also always try Googling!
 [https://www.arduino.cc/reference/en/](https://www.arduino.cc/reference/en/)
 
 **Welcome to an explanation of the code running on the URSA robot!**
@@ -201,5 +201,32 @@ The arguments taken are: `PID(&Input, &Output, &Setpoint, Kp, Ki, Kd, Direction)
 
 **`void setup()`**
 put code in the braces after this that you want run once on startup. Great for setting up things.
+
+***
+`  pinMode(LED_BUILTIN, OUTPUT);`
+this line sets the pin connected to the status led to the output mode. check Arduino reference
+`  digitalWrite(LED_BUILTIN, HIGH);`
+this line sets the status led pin to the high state (3.3V) turning it on. check Arduino reference
+`  pinMode(ENS_PIN, OUTPUT);
+
+`  digitalWrite(ENS_PIN, HIGH);`
+
+`  pinMode(VOLTAGE_PIN, INPUT);`
+
+`  pinMode(LEFT_STEP_PIN, OUTPUT);`
+
+`  pinMode(RIGHT_STEP_PIN, OUTPUT);`
+
+`  pinMode(LEFT_DIR_PIN, OUTPUT);`
+
+`  pinMode(RIGHT_DIR_PIN, OUTPUT);`
+
+`  digitalWrite(LEFT_STEP_PIN, LOW);`
+
+`  digitalWrite(RIGHT_STEP_PIN, LOW);`
+
+`  digitalWrite(LEFT_DIR_PIN, LOW);`
+
+`  digitalWrite(RIGHT_DIR_PIN, LOW);`
 
 ***
