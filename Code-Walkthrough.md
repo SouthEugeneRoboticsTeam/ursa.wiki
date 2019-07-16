@@ -87,9 +87,12 @@ Next we declare a "mutex," (the name comes from "mutual exclusion"). The code th
 
 ***
 
-`boolean robotEnabled = false;`      enable outputs?
+`boolean robotEnabled = false;`     declares a variable of whether the robot should enable outputs
+
 `boolean wasRobotEnabled = false;`     to know if robotEnabled has changed
+
 `boolean enable = false;`     is the DS telling the robot to enable? (different from robotEnabled so the robot can disable when tipped even if the DS is telling it to enable)
+
 `boolean tipped = false;` Is the robot currently tipped past MAX_TIP?
 
 ***
