@@ -297,7 +297,7 @@ This function starts the connection to the MPU6050 gyro/accelerometer board usin
 
 
 `}` 
-This brace closes void setup(). This is the end of the setup function.
+This brace closes `void setup()`. This is the end of the setup function.
 
 
 ***
