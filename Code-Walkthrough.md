@@ -44,6 +44,9 @@ Other "constants" here are declared as variables since it is possible that someo
 
 `float TURN_SPEED_SCALER = .05;`   what proportion of MAX_SPEED can be given differently to each wheel in order to turn - controls maximum turn rate
 
+`float pitchOffset = 0.000;`   subtracted from the output in readMPU6050 so that zero pitch can correspond to balanced, not that the control loop cares. Because the MPU6050 may not be mounted in the robot perfectly or because the robot's weight might not be perfectly centered, zero may not otherwise respond to perfectly balanced.
+
+
 ***
 Next, the pin numbers various components are connected to are defined.
 
@@ -80,4 +83,14 @@ The next constants relate to the movement detection code that waits for the robo
 
 ***
 
-Next we declare a "mutex," (name from "mutual exclusion"). The code that receives wifi data runs in one task on one processor, and the main control task using input from that data runs in a different task on the other processor. Bad things happen if a variable is being accessed by multiple tasks at once. The mutex is a way for the tasks signal to each other whether they are using a variable.
+Next we declare a "mutex," (the name comes from "mutual exclusion"). The code that receives wifi data runs in one task on one processor, and the main control task using input from that data runs in a different task on the other processor. Bad things happen if a variable is being accessed by multiple tasks at once. The mutex is a way for the tasks signal to each other whether they are using a variable.
+
+***
+
+```
+
+boolean robotEnabled = false;     // enable outputs?
+boolean wasRobotEnabled = false;  // to know if robotEnabled has changed
+boolean enable = false;           // is the DS telling the robot to enable? (different from robotEnabled so the robot can disable when tipped even if the DS is telling it to enable)
+boolean tipped = false;
+```
