@@ -71,3 +71,20 @@ The VOLTAGE_PIN is the pin that is connected to the voltage divider to measure t
 #define LED_BUILTIN 2
 #define VOLTAGE_PIN GPIO_NUM_36  //ADC1 CH0
 ```
+
+***
+
+The next constants relate to the movement detection code that waits for the robot to be held still before calibrating the gyroscope.
+
+`#define movementThreshold 25` sets how much the robot can move, larger is less strict, smaller requires less movement.
+`#define movementMeasurements 15` sets how many measurements are taken and summed before checking if the sum is small enough, larger will be more accurate because more samples are taken, smaller runs faster
+
+***
+
+`#define maxWifiRecvBufSize 50` defines how large of an array should be declared to recieve data into-set large enough to hold as many bytes as will be sent to the robot (including however many auxiliary values might get sent) but don't take any more memory than necessary.
+
+#define maxWifiSendBufSize 50 defines how large of an array should be declared to send data from-set large enough to hold as many bytes as will be sent from the robot (including however many auxiliary values might get sent) but don't take any more memory than necessary.
+
+***
+
+`byte voltage=0` declares a variable to hold the measured battery voltage. 0 corresponds to 0 volts, 255 corresonds to 13v.
