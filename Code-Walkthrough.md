@@ -242,3 +242,72 @@ These lines set the pins for controlling the stepper drivers to the low state, d
 
 
 ***
+
+`  Serial.begin(115200);`
+Start the serial communication port (at a specified bits per second) used for communicating with the computer over USB. This helps with debugging because you can print the state of variables. [Arduino Serial reference](https://www.arduino.cc/reference/en/language/functions/communication/serial/) specifically print and println are useful. Set the serial monitor's "baud rate" (in a drop down menu at the bottom of the monitor) to the same value or you will see nothing or gibberish.
+
+`  mutexReceive = xSemaphoreCreateMutex();
+
+Remember declaring this mutex? This line sets it up.
+
+`  sprintf(robotSSID, "SERT_URSA_%02d", ROBOT_ID);`  
+
+Create unique network SSID consisting of "SERT_URSA_<ROBOT_ID>" and put it in the char array robotSSID to be given to the wifi access point starting function.
+
+`  EEPROM.begin(64);`
+
+
+
+`  PIDA.SetMode(MANUAL);`
+
+
+
+`  PIDS.SetMode(MANUAL);`
+
+
+
+`  PIDA.SetSampleTime(1);`
+
+Tell the PID loop how often to run (in milliseconds) We have to call PID.Compute() at least this often.
+
+`  PIDS.SetSampleTime(1);`
+
+
+
+`  PIDA.SetOutputLimits(-MAX_TIP, MAX_TIP);`
+
+
+
+`  PIDS.SetOutputLimits(-MAX_SPEED, MAX_SPEED);
+
+
+
+`  recallSettings();`
+
+
+
+`  setupStepperRMTs();`
+
+
+
+`  setupMPU6050();`
+
+This function starts the connection to the MPU6050 gyro/accelerometer board using the I2C Wire library, and tells the MPU6050 some settings to use.
+
+`  zeroMPU6050();`
+
+   This function averages some gyro readings so later the readings can be calibrated to zero. This function blocks until the robot is held stil, so the robot needs to be set flat on the ground on startup. See the mpu tab.
+
+`  setupWifi();`
+
+
+
+`  setupStepperTimers();`
+
+
+
+`  digitalWrite(LED_BUILTIN, LOW);`
+
+
+
+`}` 
