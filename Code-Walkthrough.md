@@ -217,7 +217,7 @@ This line sets the PIN that controls the enable pins on the motor controllers to
 
 `  digitalWrite(ENS_PIN, HIGH);`
 
-This line sets the enable pin HIGH disabling the a4988 motor controllers. See page six of the [Datasheet](https://www.pololu.com/product/1182)
+This line sets the enable pin HIGH disabling the a4988 motor controllers. See page six of the [datasheet](https://www.pololu.com/file/0J450/A4988.pdf).
 
 `  pinMode(VOLTAGE_PIN, INPUT);`
 
