@@ -256,17 +256,17 @@ turn the angle PID loop off. see the pid reference page
 turn the speed PID loop off
 
 `  PIDA.SetSampleTime(1);`
-Tell the PID loop how often to run (in milliseconds) We have to call PID.Compute() at least this often.
+Tell the angle PID loop how often to run (in milliseconds) We have to call PID.Compute() at least this often. The interval (currently 1 millisecond) needs to be longer than how long long it takes to run loop or the "promise" made to the PID loop about how much to run PID.Compute isn't kept.
 
 `  PIDS.SetSampleTime(1);`
+Tell the angle PID loop how often to run (in milliseconds) We have to call PID.Compute() at least this often.
+
+
+`  PIDA.SetOutputLimits(-MAX_SPEED, MAX_SPEED);`
 
 
 
-`  PIDA.SetOutputLimits(-MAX_TIP, MAX_TIP);`
-
-
-
-`  PIDS.SetOutputLimits(-MAX_SPEED, MAX_SPEED);
+`  PIDS.SetOutputLimits(-MAX_TIP, MAX_TIP);
 
 
 
@@ -282,7 +282,7 @@ Tell the PID loop how often to run (in milliseconds) We have to call PID.Compute
 This function starts the connection to the MPU6050 gyro/accelerometer board using the I2C Wire library, and tells the MPU6050 some settings to use.
 
 `  zeroMPU6050();`
-   This function averages some gyro readings so later the readings can be calibrated to zero. This function blocks until the robot is held stil, so the robot needs to be set flat on the ground on startup. See the mpu tab.
+   This function averages some gyro readings so later the readings can be calibrated to zero. This function blocks until the robot is held still, so the robot needs to be set flat on the ground before startup will finish. See the mpu tab.
 
 `  setupWifi();`
 
@@ -303,3 +303,9 @@ This brace closes void setup(). This is the end of the setup function.
 ***
 
 **`void loop() {`**
+The code in the function `void loop` gets run in a loop on core 1, put the main control code here, and try to keep it as fast as possible.
+
+`  readMPU6050();`
+Call the function that reads the orientation board and sets the pitch variable. See the mpu tab for where this is defined.
+
+`  voltage = map(analogRead(VOLTAGE_PIN) * 1000.00 / DACUnitsPerVolt, 0, 13000.0, 0, 255);` This line uses the analogRead(pin) function to get the voltage on an analog input capable pin-it is returned as a number from 0 to 4095 corresponding to 0 to 3.3 volts. The returned number is divided by the constant `DACUnitsPerVolt`
