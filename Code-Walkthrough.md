@@ -208,9 +208,9 @@ this line sets the pin connected to the status led to the output mode. check Ard
 `  digitalWrite(LED_BUILTIN, HIGH);`
 this line sets the status led pin to the high state (3.3V) turning it on. check Arduino reference
 `  pinMode(ENS_PIN, OUTPUT);
-
+This line sets the PIN that controls the enable pins on the motor controllers to the output mode.
 `  digitalWrite(ENS_PIN, HIGH);`
-
+This line sets the enable pin HIGH disabling the a4988 motor controllers. See page six of the
 `  pinMode(VOLTAGE_PIN, INPUT);`
 
 `  pinMode(LEFT_STEP_PIN, OUTPUT);`
