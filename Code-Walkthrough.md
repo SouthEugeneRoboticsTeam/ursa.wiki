@@ -1,4 +1,4 @@
-_Note To Editors: instead of adding massive comments in the code, put overly detailed explanations here. If it is a more general reference, make a separate page and link to it (like the PID reference)_
+_Note To Editors: instead of adding massive comments in the code, put your overly detailed explanations here. If it is a more general reference, make a separate page and link to it (like the PID reference)_
 
 
 **Welcome to an explanation of the code running on the URSA robot!**
@@ -61,7 +61,7 @@ The VOLTAGE_PIN is the pin that is connected to the voltage divider to measure t
 #define RIGHT_STEP_PIN GPIO_NUM_34
 #define RIGHT_DIR_PIN GPIO_NUM_35
 #define ENS_PIN GPIO_NUM_23
-#define LED_BUILTIN 2
+#define LED_BUILTIN GPIO_NUM_2
 #define VOLTAGE_PIN GPIO_NUM_36  //ADC1 CH0
 ```
 
@@ -151,4 +151,16 @@ these booleans are declared for the interrupt function running the stepper motor
 ***
 `byte numBytesToSend` is used in the wifi code to know how many bytes the message to send is
 ***
+`char robotSSID[12]` this array of characters will be filled in setup() with the name for the robot's wifi access point. 
+***
+`const char *robotPass = "sert2521";` this is the wifi password for the robot's network. It's not that secure, but compared to an open wifi network might be less likely to be connected to by someone other than a SERT member with a driverstation.
+***
+[Volatile](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/When-to-use-volatile) because shared between tasks.
+
+`volatile byte recvdData[maxWifiRecvBufSize] = {0};`   array to hold data recieved from DS. 
+
+`volatile boolean receivedNewData = false;  // set true when data gotten, set false when parsed
+
+`volatile byte dataToSend[maxWifiSendBufSize] = {0};  // array to hold data to send to DS.
+
 
