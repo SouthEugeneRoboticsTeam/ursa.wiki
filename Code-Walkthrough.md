@@ -1,7 +1,7 @@
 _Note To Editors: instead of adding massive comments in the code, put overly detailed explanations here. If it is a more general reference, make a separate page and link to it (like the pid reference)_
 
 
-Welcome to an explanation of the code running on the URSA robot!
+**Welcome to an explanation of the code running on the URSA robot!**
 
 The code for the robot is divided into 5 files, so no one tab is too long to easily read. There is the `ursa` tab for all the main code, the `mpu` tab for MPU6050 reading and orientation code, the `saverecall` tab with code for saving and recalling settings to memory, the `stepper` tab with code for running the stepper motors and the `wifi` tab to contain the wifi code.
 
