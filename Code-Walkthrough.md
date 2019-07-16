@@ -29,19 +29,23 @@ These lines include libraries - code that someone else wrote that we can use to 
 Next, we define some numbers.
 
 `#define` does a find and replace before the code is compiled. It is good for a number that will never be changed (at least not until you re-upload code)-it doesn't take any RAM memory. #define doesn't need a semicolon
-Other "constants" here are declared as variables since it is possible that someone would want to change them while the robot is running.
+
+Other "constants" here are declared as variables since it is possible that someone would want to change them while the robot is running. There are different types of variables. 
 
 `#define ROBOT_ID 0`   unique robot ID, sent to DS, and used to name wifi network
 
-`#define MODEL_NO 0`   unique configuration of robot which can be used to identify additional features
+`#define MODEL_NO 0`   specifies the configuration of the robot (what features does it have that the DS should know about)
 
 `#define WiFiLossDisableIntervalMillis 100`   if no data packet has been recieved for this number of milliseconds, the robot disables to prevent running away
 
 `#define DACUnitsPerVolt 123.4`   Use to calibrate voltage read through voltage divider. Divide analogRead value by this constant to get voltage. Analog read is from 0 to 4095 corresponding to 0 to 3.3 volts.
 
-`float COMPLEMENTARY_FILTER_CONSTANT = .9997;`  // higher = more gyro based, lower=more accelerometer based [here's one explanation of this kind of filter](https://www.pieter-jan.com/node/11) also see the explanation of the mpu tab for where this constant is used
+`float COMPLEMENTARY_FILTER_CONSTANT = .9997;`   higher = more gyro based, lower=more accelerometer based [here's one explanation of this kind of filter](https://www.pieter-jan.com/node/11) also see the explanation in the mpu tab where this constant is used
 
-`int MAX_SPEED = 4000;`  // max speed (in steps/sec) that the motors can run at
+`int MAX_SPEED = 4000;`   max speed (in steps/sec) that the motors can run at
 
-`float MAX_TIP = 60;`  // max angle in degrees the robot will attempt to recover from -- if passed, robot will disable
-```
+`float MAX_TIP = 60;`   max angle in degrees the robot will attempt to recover from -- if passed, robot will disable
+
+`float DRIVE_SPEED_SCALER = .95;`   what proportion of MAX_SPEED the robot's target driving speed can be-some extra speed must be kept in reserve to remain balanced
+
+`float TURN_SPEED_SCALER = .05;`   what proportion of MAX_SPEED can be given differently to each wheel in order to turn-controls maximum turn rate
