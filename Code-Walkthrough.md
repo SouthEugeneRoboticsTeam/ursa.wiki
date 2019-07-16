@@ -88,3 +88,7 @@ The next constants relate to the movement detection code that waits for the robo
 ***
 
 `byte voltage=0` declares a variable to hold the measured battery voltage. 0 corresponds to 0 volts, 255 corresonds to 13v.
+
+***
+
+Next we declare a "mutex," something used to keep multiple tasks from trying to access resources at the same time. The code that recieves wifi data runs in one task, but the data needs to be used in another task, so this mutex is used. 
