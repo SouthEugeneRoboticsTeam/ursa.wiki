@@ -163,9 +163,9 @@ these booleans are declared for the interrupt function running the stepper motor
 
 `volatile byte recvdData[maxWifiRecvBufSize] = {0};`   array to hold data recieved from DS. 
 
-`volatile boolean receivedNewData = false;   set true when data gotten, set false when parsed. This is used to signal code in the main loop when there is new data to parse from the wifi code.
+`volatile boolean receivedNewData = false;`   set true when data gotten, set false when parsed. This is used to signal code in the main loop when there is new data to parse from the wifi code.
 
-`volatile byte dataToSend[maxWifiSendBufSize] = {0};   array to hold data to send to DS.
+`volatile byte dataToSend[maxWifiSendBufSize] = {0};`   array to hold data to send to DS.
 
 `char packetBuffer[maxWifiRecvBufSize]` the UDP library needs a char array to read into
 
@@ -199,28 +199,22 @@ The arguments taken are: `PID(&Input, &Output, &Setpoint, Kp, Ki, Kd, Direction)
 
 ***
 
-**`void setup()`**
+**`void setup() {`**
 put code in the braces after this that you want run once on startup. Great for setting up things.
 
-***
 `  pinMode(LED_BUILTIN, OUTPUT);`
-
-this line sets the pin connected to the status led to the output mode. check Arduino reference
+This line sets the pin connected to the status led to the output mode. check Arduino reference
 
 `  digitalWrite(LED_BUILTIN, HIGH);`
-
-this line sets the status led pin to the high state (3.3V) turning it on. check Arduino reference
+This line sets the status led pin to the high state (3.3V) turning it on. check Arduino reference
 
 `  pinMode(ENS_PIN, OUTPUT);
-
 This line sets the PIN that controls the enable pins on the motor controllers to the output mode.
 
 `  digitalWrite(ENS_PIN, HIGH);`
-
 This line sets the enable pin HIGH disabling the a4988 motor controllers. See the "enable input" section on page ten of the [datasheet](https://www.pololu.com/file/0J450/A4988.pdf).
 
 `  pinMode(VOLTAGE_PIN, INPUT);`
-
 This line sets the pin that will be used for reading the voltage of the batteries to input mode.
 
 
@@ -244,30 +238,24 @@ These lines set the pins for controlling the stepper drivers to the low state, d
 ***
 
 `  Serial.begin(115200);`
-Start the serial communication port (at a specified bits per second) used for communicating with the computer over USB. This helps with debugging because you can print the state of variables. [Arduino Serial reference](https://www.arduino.cc/reference/en/language/functions/communication/serial/) specifically print and println are useful. Set the serial monitor's "baud rate" (in a drop down menu at the bottom of the monitor) to the same value or you will see nothing or gibberish.
+Start the serial communication port (at a specified bits per second) used for communicating with the computer over USB. This helps with debugging because you can print the state of variables. [Arduino Serial reference](https://www.arduino.cc/reference/en/language/functions/communication/serial/) specifically print() and println() are useful. Set the serial monitor's "baud rate" (in a drop down menu at the bottom of the monitor) to the same value or you will see nothing or gibberish.
 
-`  mutexReceive = xSemaphoreCreateMutex();
-
+`  mutexReceive = xSemaphoreCreateMutex();`
 Remember declaring this mutex? This line sets it up.
 
 `  sprintf(robotSSID, "SERT_URSA_%02d", ROBOT_ID);`  
-
 Create unique network SSID consisting of "SERT_URSA_<ROBOT_ID>" and put it in the char array robotSSID to be given to the wifi access point starting function.
 
 `  EEPROM.begin(64);`
-
-
+Start the EEPROM library, with 64 bytes of storage. If many more settings are added, increase the bytes here.
 
 `  PIDA.SetMode(MANUAL);`
-
-
+turn the angle PID loop off. see the pid reference page
 
 `  PIDS.SetMode(MANUAL);`
-
-
+turn the speed PID loop off
 
 `  PIDA.SetSampleTime(1);`
-
 Tell the PID loop how often to run (in milliseconds) We have to call PID.Compute() at least this often.
 
 `  PIDS.SetSampleTime(1);`
@@ -291,11 +279,9 @@ Tell the PID loop how often to run (in milliseconds) We have to call PID.Compute
 
 
 `  setupMPU6050();`
-
 This function starts the connection to the MPU6050 gyro/accelerometer board using the I2C Wire library, and tells the MPU6050 some settings to use.
 
 `  zeroMPU6050();`
-
    This function averages some gyro readings so later the readings can be calibrated to zero. This function blocks until the robot is held stil, so the robot needs to be set flat on the ground on startup. See the mpu tab.
 
 `  setupWifi();`
@@ -311,3 +297,9 @@ This function starts the connection to the MPU6050 gyro/accelerometer board usin
 
 
 `}` 
+This brace closes void setup(). This is the end of the setup function.
+
+
+***
+
+**`void loop() {`**
