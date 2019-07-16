@@ -8,6 +8,9 @@ The code for the robot is divided into 5 files, so no one tab is too long to eas
 There are comments throughout the code (words after //) used to explain some of what's happening, though this should be more in depth.
 
 This code walkthough will start with the `ursa` tab because that's where the main structure of the code is.
+
+***
+
 The code begins with these lines:
 
 ```
@@ -26,19 +29,21 @@ These lines include libraries - code that someone else wrote that we can use to 
 * `WiFi`, `WiFiAP`, and `WiFiUdp` are libraries for using the esp32's wifi module to create an access point and send Udp messages over wifi, so the robot can be controlled remotely. [example of making a wifi network from an esp32](https://randomnerdtutorials.com/esp32-access-point-ap-web-server/)
 * The `EEPROM` library is used to store settings to memory that isn't erased when the robot is powered off. Unlike normal arduinos, esp32s don't actually have EEPROM memory; this library stores data to a section of flash memory. 
 
-Next, we define some numbers.
+***
+
+Next, we define some numbers. [See this page for a list of different types of variables.](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/variable-types)
 
 `#define` does a find and replace before the code is compiled. It is good for a number that will never be changed (at least not until you re-upload code)-it doesn't take any RAM memory. #define doesn't need a semicolon
 
-Other "constants" here are declared as variables since it is possible that someone would want to change them while the robot is running. There are different types of variables. 
+Other "constants" here are declared as variables since it is possible that someone would want to change them while the robot is running. The numbers these constants are set equal to here are just examples - the point of declaring these variables here is to make them easy to adjust.
 
 `#define ROBOT_ID 0`   unique robot ID, sent to DS, and used to name wifi network
 
 `#define MODEL_NO 0`   specifies the configuration of the robot (what features does it have that the DS should know about)
 
-`#define WiFiLossDisableIntervalMillis 100`   if no data packet has been recieved for this number of milliseconds, the robot disables to prevent running away
+`#define WiFiLossDisableIntervalMillis 100`   if no data packet has been received for this number of milliseconds, the robot disables to prevent running away
 
-`#define DACUnitsPerVolt 123.4`   Use to calibrate voltage read through voltage divider. Divide analogRead value by this constant to get voltage. Analog read is from 0 to 4095 corresponding to 0 to 3.3 volts.
+`#define DACUnitsPerVolt 123.4`   Use to calibrate voltage read through voltage divider. Set so that by dividing value analogRead from voltage divider by this constant gets the voltage of the batteries. analogRead returns from 0 to 4095 corresponding to 0-3.3 volts The maximum voltage put into the input pin can't be above 3.3v
 
 `float COMPLEMENTARY_FILTER_CONSTANT = .9997;`   higher = more gyro based, lower=more accelerometer based [here's one explanation of this kind of filter](https://www.pieter-jan.com/node/11) also see the explanation in the mpu tab where this constant is used
 
@@ -46,6 +51,20 @@ Other "constants" here are declared as variables since it is possible that someo
 
 `float MAX_TIP = 60;`   max angle in degrees the robot will attempt to recover from -- if passed, robot will disable
 
-`float DRIVE_SPEED_SCALER = .95;`   what proportion of MAX_SPEED the robot's target driving speed can be-some extra speed must be kept in reserve to remain balanced
+`float DRIVE_SPEED_SCALER = .85;`   what proportion of MAX_SPEED the robot's target driving speed can be-some extra speed must be kept in reserve to be able to remain balanced
 
-`float TURN_SPEED_SCALER = .05;`   what proportion of MAX_SPEED can be given differently to each wheel in order to turn-controls maximum turn rate
+`float TURN_SPEED_SCALER = .05;`   what proportion of MAX_SPEED can be given differently to each wheel in order to turn - controls maximum turn rate
+
+***
+Next, the pin numbers various components are connected to are defined.
+
+The following lines define STEP pins and DIR pins. STEP pins are used to trigger a step (when rides from LOW to HIGH) whereas DIR pins are used to change the direction at which the motor is driven.
+```
+#define LEFT_STEP_PIN GPIO_NUM_32
+#define LEFT_DIR_PIN GPIO_NUM_33
+#define RIGHT_STEP_PIN GPIO_NUM_34
+#define RIGHT_DIR_PIN GPIO_NUM_35
+#define ENS_PIN GPIO_NUM_23  // pin wired to both motor driver chips' ENable pins, to turn on and off motors
+#define LED_BUILTIN 2
+#define VOLTAGE_PIN GPIO_NUM_36  //ADC1 CH0
+```
