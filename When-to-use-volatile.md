@@ -1,4 +1,4 @@
-So I've never used C++ before, but here's my best attempt to explain what declaring (better wording needed) a variable with the volatile qualifier means:
+here's my best attempt to explain what declaring a variable with the volatile qualifier means:
 
 volatile is a so-called "variable qualifier," which basically means that it tells the compiler how it should treat this variable.
 
