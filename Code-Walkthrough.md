@@ -167,6 +167,8 @@ these booleans are declared for the interrupt function running the stepper motor
 
 `volatile byte dataToSend[maxWifiSendBufSize] = {0};   array to hold data to send to DS.
 
+`char packetBuffer[maxWifiRecvBufSize]` the UDP library needs a char array to read into
+
 `byte numAuxRecv` is a variable received from the DS telling how many extra bytes are about to be sent for extra features.
 
 `byte auxRecvArray[12] = {0}` declares an array (and fills it with zeros) for storing bytes sent for extra features from the driverstation. If more than 12 bytes will be sent, increase the number in [] or there will be some nasty errors.
