@@ -21,6 +21,8 @@ The program starts by include libraries - code that someone else wrote that we c
 * `WiFi`, `WiFiAP`, and `WiFiUdp` are libraries for using the esp32's wifi module to create an access point and send Udp messages over wifi, so the robot can be controlled remotely. [example of making a wifi network from an esp32](https://randomnerdtutorials.com/esp32-access-point-ap-web-server/)
 * The `EEPROM` library is used to store settings to memory that isn't erased when the robot is powered off. Unlike normal arduinos, esp32s don't actually have EEPROM memory; this library stores data to a section of flash memory. 
 
+In the Arduino IDE look under Sketch>Include Library to see some of the many arduino libraries available.
+
 ***
 
 Next, we define some numbers. [See this page for a list of different types of variables.](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/variable-types)
