@@ -147,3 +147,8 @@ These lines hold settings for the RMT feature used to send step pulses to the mo
 `volatile boolean rightForwardBl = false;`
 `volatile boolean leftForwardBl = false;`
 these booleans are declared for the interrupt function running the stepper motors to use to know whether a direction change is necessary-they record which way the motor was moving. [volatile](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/When-to-use-volatile) because used in an interrupt
+
+***
+`byte numBytesToSend` is used in the wifi code to know how many bytes the message to send is
+***
+
