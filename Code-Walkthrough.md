@@ -245,8 +245,9 @@ Remember declaring this mutex? This line sets it up.
 
 `  sprintf(robotSSID, "SERT_URSA_%02d", ROBOT_ID);`  
 Create unique network SSID consisting of `"SERT_URSA_<ROBOT_ID>"` and put it in the char array `robotSSID` to be given to the wifi access point starting function.
+
 To generate the robot's WiFi network name, the code takes in a template `(SERT_URSA_%02d)` and an unique `ID` number for the robot. The `sprintf` function takes in 2 required parameters, with additional optional parameters that can be added to substitute into the template, giving it a signature of `sprintf(output, template, ...values)`. Substitutions in the template string are denoted by `%s`, followed by a `d`, `s`, or some combination of other options which can be found [here](https://www.tutorialspoint.com/c_standard_library/c_function_sprintf).
-In this case, the %02d denotes a substitution of type integer (given by the d), left padded by 0s to make it 2 characters long. For example, our function could be used like so:
+In this case, the %02d denotes a substitution of type integer (given by the d), left padded by 0s to make it 2 characters long. Note that if ID is ever > 99, you'll get an exception. For example, our function could be used like so:
 
 ```
 int ID = 5;
@@ -259,6 +260,8 @@ sprintf(output, "SERT_URSA_%02d", ID);
 // output => SERT_USRA_93
 ```
 try it [here](https://www.onlinegdb.com/Sy-hih0Wr)
+
+
 
 `  EEPROM.begin(64);`
 Start the EEPROM library, with 64 bytes of storage. If many more settings are added, increase the bytes here.
