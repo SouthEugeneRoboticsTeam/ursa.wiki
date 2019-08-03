@@ -1,0 +1,24 @@
+Q: When driving forward at a steady speed, do you think URSA needs to lean forward, stand balanced, or lean backwards? (Maybe demonstrate holding a disabled URSA).
+
+A: Standing balanced is correct. When URSA isn't changing the speed that it is driving at, it doesn't need to lean. 
+***
+Q: Want to learn the URSA walk? (Dislcaimer: you will look very silly and you might fall on your face)
+
+A: We naturally start walking by putting ourselves off balance and then stepping forwards. Here's a way to walk that helps you notice how you, and URSA stay balanced. Standing on your toes, keeping your body straight and taking very small steps close together is like URSA's wheels that only touch the ground at two points. 
+
+Try standing still, stepping forwards and backwards as necessary to stay balanced upright. What do you notice about how you have to step to correct your angle? *(stepping forwards tips feet forwards head back, stepping backwards brings feet back and head forwards)*
+
+Start leaning slightly, what do you notice about what your speed has to be if you keep that angle? *(Increases)*
+
+If you walk at a constant speed, what angle do you need to walk at? *(Vertical)*
+
+Starting while standing still, what direction do you have to step first so that you can start moving forwards? *(First you have to take a step back so you are leaning forwards, once you're at the speed you want, speed up so your feet come under you and you are balanced, and then you just walk vertically at a constant speed)*
+
+If you're walking at a constant speed, how do you need to change your walking speed so that you can slow down? *(It sounds like a trick question, but you actually have to speed up first so that you start leaning backwards, then you can slow down)*
+
+*All of these movements are just like how URSA drives!*
+***
+Q: Can you balance this ruler(or any safely light object about foot high)? 
+A: If it's under a foot, probably not, a taller object (~3 feet) maybe yes. 
+
+This ruler falls over about as quickly as URSA does when its off. Keeping something this small balanced requires a very fast reaction time because there is very little time before it falls over.
