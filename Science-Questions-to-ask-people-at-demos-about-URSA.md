@@ -2,6 +2,13 @@ Q: When driving forward at a steady speed, do you think URSA needs to lean forwa
 
 A: Standing balanced is correct. When URSA isn't changing the speed that it is driving at, it doesn't need to lean. 
 ***
+Q: If URSA starts falling forwards, how do you think it should change its speed?
+
+A: It should drive forwards faster, to get the wheels back under the robot. (Reversed for falling backwards).
+***
+
+
+***
 Q: Want to learn the URSA walk? _(Dislcaimer: you will look very silly and you might fall on your face)_
 
 A: We naturally start walking by putting ourselves off balance and then stepping forwards. Here's a way to walk that helps you notice how you, and URSA, stay balanced. Standing on your toes, keeping your body straight and taking very small steps close together is like URSA's wheels that only touch the ground at two points. 
@@ -21,4 +28,6 @@ If you're walking at a constant speed, how do you need to change your walking sp
 Q: Can you balance this ruler(or any safely light object about foot high)? 
 A: If it's under a foot, probably not.
 
-This ruler falls over about as quickly as URSA does when its off. Keeping something this small balanced requires a very fast reaction time because there is very little time before it falls over. URSA's computer calculates how it has to move 100 times per second so it can easily stay stably balanced.
+This ruler falls over about as quickly as URSA does when its off. Keeping something this small balanced requires a very fast reaction time because there is very little time before it falls over. URSA's computer calculates how to move 100 times per second so it can easily stay stably balanced.
+
+A taller object takes longer to fall and is easier to keep balanced, that's why the batteries are at the top of the robot-it raises the center of mass and makes it fall more slowly.
