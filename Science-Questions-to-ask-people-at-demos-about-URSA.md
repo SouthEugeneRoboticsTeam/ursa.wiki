@@ -2,9 +2,9 @@ Q: When driving forward at a steady speed, do you think URSA needs to lean forwa
 
 A: Standing balanced is correct. When URSA isn't changing the speed that it is driving at, it doesn't need to lean. 
 ***
-Q: Want to learn the URSA walk? (Dislcaimer: you will look very silly and you might fall on your face)
+Q: Want to learn the URSA walk? _(Dislcaimer: you will look very silly and you might fall on your face)_
 
-A: We naturally start walking by putting ourselves off balance and then stepping forwards. Here's a way to walk that helps you notice how you, and URSA stay balanced. Standing on your toes, keeping your body straight and taking very small steps close together is like URSA's wheels that only touch the ground at two points. 
+A: We naturally start walking by putting ourselves off balance and then stepping forwards. Here's a way to walk that helps you notice how you, and URSA, stay balanced. Standing on your toes, keeping your body straight and taking very small steps close together is like URSA's wheels that only touch the ground at two points. 
 
 Try standing still, stepping forwards and backwards as necessary to stay balanced upright. What do you notice about how you have to step to correct your angle? *(stepping forwards tips feet forwards head back, stepping backwards brings feet back and head forwards)*
 
@@ -19,6 +19,6 @@ If you're walking at a constant speed, how do you need to change your walking sp
 *All of these movements are just like how URSA drives!*
 ***
 Q: Can you balance this ruler(or any safely light object about foot high)? 
-A: If it's under a foot, probably not, a taller object (~3 feet) maybe yes. 
+A: If it's under a foot, probably not.
 
-This ruler falls over about as quickly as URSA does when its off. Keeping something this small balanced requires a very fast reaction time because there is very little time before it falls over.
+This ruler falls over about as quickly as URSA does when its off. Keeping something this small balanced requires a very fast reaction time because there is very little time before it falls over. URSA's computer calculates how it has to move 100 times per second so it can easily stay stably balanced.
