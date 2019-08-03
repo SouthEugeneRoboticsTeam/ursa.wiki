@@ -1,13 +1,14 @@
 Q: When driving forward at a steady speed, do you think URSA needs to lean forward, stand balanced, or lean backwards? (Maybe demonstrate holding a disabled URSA).
 
-A: Standing balanced is correct. When URSA isn't changing the speed that it is driving at, it doesn't need to lean. 
+A: Standing balanced is correct. When URSA isn't changing the speed that it is driving at, it doesn't need to lean. The more the robot tips, the more it has to accelerate to stay at the same angle.
 ***
-Q: If URSA starts falling forwards, how do you think it should change its speed?
+Q: If URSA starts falling forwards, how do you think it should change its speed to get balanced again?
 
 A: It should drive forwards faster, to get the wheels back under the robot. (Reversed for falling backwards).
 ***
+Q: If URSA is driving at a constant speed, how should it change its speed so it can slow down? (Not really a trick question).
 
-
+A:
 ***
 Q: Want to learn the URSA walk? _(Dislcaimer: you will look very silly and you might fall on your face)_
 
@@ -25,9 +26,7 @@ If you're walking at a constant speed, how do you need to change your walking sp
 
 *All of these movements are just like how URSA drives!*
 ***
-Q: Can you balance this ruler(or any safely light object about foot high)? 
-A: If it's under a foot, probably not.
-
-This ruler falls over about as quickly as URSA does when its off. Keeping something this small balanced requires a very fast reaction time because there is very little time before it falls over. URSA's computer calculates how to move 100 times per second so it can easily stay stably balanced.
+Q: Can you balance this ruler on its end in your hand (or any safely light object about a foot high)? 
+A: This ruler falls over about as quickly as URSA does when it's off. Keeping something this small balanced requires a very fast reaction time because there is very little time before it falls over. URSA's computer calculates how to move 100 times per second so it can easily stay stably balanced.
 
 A taller object takes longer to fall and is easier to keep balanced, that's why the batteries are at the top of the robot-it raises the center of mass and makes it fall more slowly.
