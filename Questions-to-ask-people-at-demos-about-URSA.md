@@ -1,10 +1,10 @@
 Q: When driving forward at a steady speed, do you think URSA needs to lean forward, stand balanced, or lean backwards? (Maybe demonstrate holding a disabled URSA).
 
-A: Standing balanced is correct. When URSA isn't changing the speed that it is driving at, it doesn't need to lean. The more the robot tips, the more it has to accelerate to stay at the same angle without falling. What matters for tipping is changes in speed.
+A: Standing balanced is correct. When URSA isn't changing the speed that it is driving at, it doesn't need to lean. The more the robot tips, the more it has to accelerate to stay at the same angle without falling. When URSA is driving at a constant velocity, in physics terms it can be said to be at rest meaning no unbalanced forces change the speed or direction it is traveling in. To remain at rest, even when it is traveling, the robot needs to stay balanced just like if it was bouncing in place without moving.
 ***
 Q: If URSA starts falling forwards, how do you think it should change its speed to get balanced again?
 
-A: It should drive forwards faster, to get the wheels back under the robot. (Accelerate backwards for falling backwards). It has to accelerate to a faster speed if already moving, not just drive forwards.
+A: It should drive forwards faster, to get the wheels back under the robot. (Accelerate backwards for falling backwards). It has to accelerate to a faster speed if already moving, not just drive forwards. What matters for tipping is changes in speed.
 ***
 Q: If URSA is driving at a constant speed, how should it change its speed to slow down? (Not meant to a trick question).
 
