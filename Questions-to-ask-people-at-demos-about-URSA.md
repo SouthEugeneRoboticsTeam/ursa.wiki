@@ -8,7 +8,7 @@ A: It should drive forwards faster, to get the wheels back under the robot. (Acc
 ***
 Q: If URSA is driving at a constant speed, how should it change its speed to slow down?
 
-A: For URSA to slow down, it needs to lean away from the direction that it is traveling in. To lean, URSA first has to speed up in the direction it's traveling in so the wheels are in front of the tipped back test of the robot. Then, to keep from typing over, URSA has to slow down.
+A: For URSA to slow down, it needs to lean away from the direction that it is traveling in. To lean, URSA first has to speed up in the direction it's traveling in so the wheels are in front of the tipped back test of the robot. Then, to keep from tipping over, URSA has to slow down.
 ***
 Q: Want to learn the URSA walk? _(Dislcaimer: you will look very silly and you might fall on your face)_
 
