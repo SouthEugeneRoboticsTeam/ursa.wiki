@@ -4,7 +4,7 @@ A: Standing balanced is correct. When URSA isn't changing the speed that it is d
 ***
 Q: If URSA starts falling forwards, how do you think it should change its speed to get balanced again?
 
-A: It should drive forwards faster, to get the wheels back under the robot. (Reversed for falling backwards). It has to accelerate to a faster speed, not just drive forwards.
+A: It should drive forwards faster, to get the wheels back under the robot. (Accelerate backwards for falling backwards). It has to accelerate to a faster speed, not just drive forwards.
 ***
 Q: If URSA is driving at a constant speed, how should it change its speed so it can slow down? (Not really a trick question).
 
