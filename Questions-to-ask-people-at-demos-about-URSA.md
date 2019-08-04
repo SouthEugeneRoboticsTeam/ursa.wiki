@@ -6,7 +6,7 @@ Q: If URSA starts falling forwards, how do you think it should change its speed 
 
 A: It should drive forwards faster, to get the wheels back under the robot. (Accelerate backwards for falling backwards). It has to accelerate to a faster speed if already moving, not just drive forwards. What matters for tipping is changes in speed.
 ***
-Q: If URSA is driving at a constant speed, how should it change its speed to slow down? (Not meant to a trick question).
+Q: If URSA is driving at a constant speed, how should it change its speed to slow down?
 
 A: For URSA to slow down, it needs to lean away from the direction that it is traveling in. To lean, URSA first has to speed up in the direction it's traveling in so the wheels are in front of the tipped back test of the robot. Then, to keep from typing over, URSA has to slow down.
 ***
