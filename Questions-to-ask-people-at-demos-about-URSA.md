@@ -4,15 +4,15 @@ A: Standing balanced is correct. When URSA isn't changing the speed that it is d
 ***
 Q: If URSA starts falling forwards, how do you think it should change its speed to get balanced again?
 
-A: It should drive forwards faster, to get the wheels back under the robot. (Reversed for falling backwards).
+A: It should drive forwards faster, to get the wheels back under the robot. (Reversed for falling backwards). It has to accelerate to a faster speed, not just drive forwards.
 ***
 Q: If URSA is driving at a constant speed, how should it change its speed so it can slow down? (Not really a trick question).
 
-A: For URSA to slow down, it needs to lean away from the direction that it is traveling in. To lean,
+A: For URSA to slow down, it needs to lean away from the direction that it is traveling in. To lean, URSA first has to speed up in the direction it's traveling in so the wheels are in front of the tipped back test of the robot. Then, to keep from typing over, URSA has to slow down.
 ***
 Q: Want to learn the URSA walk? _(Dislcaimer: you will look very silly and you might fall on your face)_
 
-A: We naturally start walking by putting ourselves off balance and then stepping forwards. Here's a way to walk that helps you notice how you, and URSA, stay balanced. Standing on your toes, keeping your body straight and taking very small steps close together is like URSA's wheels that only touch the ground at two points. 
+A: We naturally start walking by putting ourselves off balance and then stepping forwards. Here's a way to walk that helps you notice how you stay balanced, in a similar way to URSA. Standing on your toes, keeping your body straight and taking very small steps close together is like URSA's wheels that only touch the ground at two points. 
 
 Try standing still, stepping forwards and backwards as necessary to stay balanced upright. What do you notice about how you have to step to correct your angle? *(stepping forwards tips feet forwards head back, stepping backwards brings feet back and head forwards)*
 
