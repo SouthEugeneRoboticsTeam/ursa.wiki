@@ -1,18 +1,18 @@
 _Note To Editors: instead of adding massive comments in the code, put your overly detailed explanations here. If it is a more general reference, make a separate page and link to it (like the PID reference)_
 
-If you have never programmed Arduino, or if you find a command in this code you don't know about, I recommend checking this great Arduino reference page. You can also always try Googling!
-[https://www.arduino.cc/reference/en/](https://www.arduino.cc/reference/en/)
+If you have never programmed Arduino, or if you find a command in this code you don't know about, I recommend checking this great [Arduino reference page](https://www.arduino.cc/reference/en/). Your second try should be Googling. 
+
 
 **Welcome to an explanation of the code running on the URSA robot!**
 
 The code for the robot is divided into 5 files, to contain related code and avoid a single very long file. There is the `ursa` tab for all the main code, the `mpu` tab for MPU6050 reading and orientation code, the `saverecall` tab with code for saving and recalling settings to memory, the `stepper` tab with code for running the stepper motors and the `wifi` tab for the wifi code.
 
-There are comments throughout the code (words after //) used to explain some of what's happening, though this should be more in depth.
+There are comments throughout the code (words after //) used to explain some of what's happening, and while some of this reference is just those same comments, some of this reference should be more in depth.
 
 This code walkthough will start with the `ursa` tab because that's where the main structure of the code is.
 
 ***
-# ursa tab
+# `ursa` tab
 
 The program starts by including libraries - code that someone else wrote that we can use to do various functions. 
 * The `PID_v1` library (can be downloaded from [here](https://github.com/br3ttb/Arduino-PID-Library/) or installed using Arduino's library manager) nicely wraps up PID control loops which we use for balancing. Please see the [pid reference](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/PID-reference) page for a more detailed explanation of the pid loops. [PID library reference](https://playground.arduino.cc/Code/PIDLibrary/)
@@ -193,7 +193,7 @@ The arguments taken are: `PID(&Input, &Output, &Setpoint, Kp, Ki, Kd, Direction)
 
 ***
 
-**`void setup() {`**
+### `void setup() {`
 put code in the braces after this that you want run once on startup. Great for setting up things.
 
 `  pinMode(LED_BUILTIN, OUTPUT);`
@@ -301,10 +301,35 @@ This brace closes `void setup()`. This is the end of the setup function.
 
 ***
 
-**`void loop() {`**
+### `void loop() {`
 The code in the function `void loop` gets run in a loop on core 1, put the main control code here, and try to keep it as fast as possible.
 
 `  readMPU6050();`
 Call the function that reads the orientation board and sets the pitch variable. See the mpu tab for where this is defined.
 
-`  voltage = map(analogRead(VOLTAGE_PIN) * 1000.00 / DACUnitsPerVolt, 0, 13000.0, 0, 255);` This line uses the analogRead(pin) function to get the voltage on an analog input capable pin-it is returned as a number from 0 to 4095 corresponding to 0 to 3.3 volts. The returned number is divided by the constant `DACUnitsPerVolt`
+`  voltage = map(analogRead(VOLTAGE_PIN) * 1000.00 / DACUnitsPerVolt, 0, 13000.0, 0, 255);` 
+This line uses the analogRead(pin) function to get the voltage on an analog input capable pin-it is returned as a number from 0 to 4095 corresponding to 0 to 3.3 volts. The returned number is divided by the constant `DACUnitsPerVolt`
+
+
+The following code is the connection from the main loop to the wifi task.
+`  if (receivedNewData) {`
+   run the code in brackets if there is a new message from wifi
+
+`    if (xSemaphoreTake(mutexReceive, 1) == pdTRUE) {`
+   run the code in brackets if the variables that the wifi function writes into are free. In the (probably unlikely) case that the wifi task is in the middle of changing values, the code in brackets won't be run so there won't be a conflict.
+
+`      parseDataReceived();`
+   call a function (defined later in the ursa tab)
+
+`      numBytesToSend = createDataToSend();`
+
+`      receivedNewData = false;`
+
+`      xSemaphoreGive(mutexReceive);`
+
+`    }` close bracket of mutex checking if
+
+`  }`  close bracket of new data flag checking if - the section of code connecting to the wifi task is done.
+
+
+```
