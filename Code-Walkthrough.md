@@ -382,4 +382,5 @@ The following lines of code set the PID tuning constants of each PID loop. The t
 The following lines call the `Compute()` function for the two PID loops. Please see the [PID reference](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/PID-reference) page for information on the `Compute()` command from the PID library.
 
 `    PIDA.Compute();`
+
 `    PIDS.Compute();`
