@@ -1,6 +1,6 @@
-_Note To Editors: instead of adding massive comments in the code, put your overly detailed explanations here. If it is a more general reference, make a separate page and link to it (like the PID reference)_
+_Note To Editors: instead of adding massive comments in the code, put your overly detailed explanations here. If it is a more general reference, make a separate page and link to it (like the PID reference). Please try to keep this explanation up to date as changes are made in URSA's code._
 
-If you have never programmed Arduino, or if you find a command in this code you don't know about, I recommend checking this great [Arduino reference page](https://www.arduino.cc/reference/en/). Your second try should be Googling. 
+If you have never programmed Arduino, or if you find a command in this code you don't know about, I recommend checking this great [Arduino reference page](https://www.arduino.cc/reference/en/). If the Arduino site doesn't answer your question, try googling. 
 
 
 **Welcome to an explanation of the code running on the URSA robot!**
@@ -171,7 +171,7 @@ These lines declare timers that will be used to time pulses for the stepper driv
 
 `byte auxSendArray[12] = {0}` declares an array for storing extra bytes to send to the DS. If more than 12 bytes will be sent, increase the number in [] or there will be some nasty errors.
 
-`unsigned long lastMessageTimeMillis` is used to record when a wifi message was last received. This is used for making the robot disable if it has gotten no commands for a time interval. millis() which this variable is set to when a message is received returns an unsigned long of how many milliseconds the processor has been running since it turned on.
+`volatile uint32_t lastMessageTimeMillis` is used to record when a wifi message was last received. This is used for making the robot disable if it has gotten no commands for a time interval. millis() which this variable is set to when a message is received returns an unsigned long of how many milliseconds the processor has been running since it turned on. 
 
 `byte saverecallState` is sent by the DS to signal what to do about setting and recalling values saved to the robot. Nothing is done if the value is 0. If the value is 1, the values are recalled from memory, and sent to the DS (the DS should make this request on startup to learn what settings the robot is running with). If the value is 2, the robot saves the values to its flash memory. The save (2) command should only be sent by the DS rarely, since flash memory has a limited number of write cycles and (though it's in the hundreds of thousands) writing every time around the loop could quickly add up.
 
@@ -331,5 +331,32 @@ The following code is the connection from the main loop to the wifi task.
 
 `  }`  close bracket of new data flag checking if - the section of code connecting to the wifi task is done.
 
+`  robotEnabled = enable;`   set `robotEnabled` (whether the robot should actually enable) equal to `enable` (variable from DS of whether it wants the robot to enable).
+
+The following section of code checks to see if the robot has fallen past its disable threshold and if so sets `robotEnabled` false and sets the variable `tipped` to whether the robot has tipped too far.
 
 ```
+  if (abs(pitch) > DISABLE_TIP) {
+    tipped = true;
+    robotEnabled = false;
+  } else {
+    tipped = false;
+  }
+```
+
+The following code disables the robot if more microseconds (1/1000ths of a second) than the constant `WiFiLossDisableIntervalMillis` have passed (as measured by the function `millis()` which returns the number of milliseconds since the microcontroller started) since a message was last received (comparing to the millis() timestamp recorded in `lastMessageTimeMillis`).
+
+```
+  if (millis() - lastMessageTimeMillis > WiFiLossDisableIntervalMillis) {
+    
+    robotEnabled = false;
+  
+  }
+```
+
+`  if (robotEnabled) {`
+   The following code inside this bracket gets run when the robot is enabled. It's a large section of code.
+
+`    digitalWrite(LED_BUILTIN, (millis() % 500 < 250));`
+    This line blinks the led to show that the robot is enabled - RSL style. [See the Arduino reference page for information on the digitalWrite function.](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) 
+Here's how the light is blinked: `millis()` is always counting up at a steady rate (counting milliseconds since program start), using the % (modulo) operator, which returns the remainder of a division operation, we get a number counting from 0-499 every half second, then we use the less than operator and 500/2=250 so we end up with a boolean that changes between true and false 4 times a second. 1/4 second on, 1/4 second off, repeat.
