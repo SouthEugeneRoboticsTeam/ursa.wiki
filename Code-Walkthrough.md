@@ -228,7 +228,6 @@ These lines set the pins for controlling the stepper drivers to the output mode.
 ```
 These lines set the pins for controlling the stepper drivers to the low state, driving them to zero volts. The stepper drivers don't like it if the pins are not always driven to a value.
 
-
 ***
 
 `  Serial.begin(115200);`
@@ -373,7 +372,7 @@ The following code gets run only the first loop after the robot was disabled.
 
 See the [PID reference](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/PID-reference) page for information on the SetMode command from the PID library.
 
-`    }` close the bracket of the if statement above, the section of code that runs once per enabled is finished
+`    }` close the bracket of the if statement above, the section of code that runs once per enabled is finished.
 
 The following lines of code set the PID tuning constants of each PID loop. The tuning values need to keep being set so that they are updated if new values are sent from the driverstation. The library supports live updating of the PID constants, which makes it faster to tune the robot.
 
@@ -382,4 +381,5 @@ The following lines of code set the PID tuning constants of each PID loop. The t
 
 The following lines call the `Compute()` function for the two PID loops. Please see the [PID reference](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/PID-reference) page for information on the `Compute()` command from the PID library.
 
-[create an anchor](#anchors-in-markdown)
+`    PIDA.Compute();`
+`    PIDS.Compute();`
