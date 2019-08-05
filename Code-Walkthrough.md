@@ -361,4 +361,23 @@ The following code disables the robot if more microseconds (1/1000ths of a secon
     This line blinks the led to show that the robot is enabled - RSL style. [See the Arduino reference page for information on the digitalWrite function.](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) 
 Here's how the light is blinked: `millis()` is always counting up at a steady rate (counting milliseconds since program start), using the % (modulo) operator, which returns the remainder of a division operation, we get a number counting from 0-499 every half second, then we use the less than operator and 500/2==250 so we end up with a boolean that changes between true and false 4 times a second. 1/4 second on, 1/4 second off, repeat.
 
-The following code gets run only the first loop after the robot was disabled. `!`==not. The boolean `wasRobotEnabled` 
+The following code gets run only the first loop after the robot was disabled.
+
+`    if (!wasRobotEnabled) {`   `!`==not, so if wasRobotEnabled==false. The boolean `wasRobotEnabled` is used to record whether the robot was enabled last loop-it is set to the current enable state at the end of the loop.
+
+`      digitalWrite(ENS_PIN, LOW);`   enables stepper motors a4988 datasheet says LOW enables, HIGH disables
+
+`      PIDA.SetMode(AUTOMATIC);`   turn on the Angle PID loop 
+
+`      PIDS.SetMode(AUTOMATIC);`   turn on the Speed PID loop
+
+See the [PID reference](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/PID-reference) page for information on the SetMode command from the PID library.
+
+`    }` close the bracket of the if statement above, the section of code that runs once per enabled is finished
+
+The following lines of code set the PID tuning constants of each PID loop. The tuning values need to keep being set so that they are updated if new values are sent from the driverstation. The library supports live updating of the PID constants, which makes it faster to tune the robot.
+
+```
+    PIDA.SetTunings(kP_angle, kI_angle, kD_angle);
+    PIDS.SetTunings(kP_speed, kI_speed, kD_speed);
+```
