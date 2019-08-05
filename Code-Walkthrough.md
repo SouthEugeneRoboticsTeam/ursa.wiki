@@ -363,7 +363,7 @@ Here's how the light is blinked: `millis()` is always counting up at a steady ra
 
 The following code gets run only the first loop after the robot was disabled.
 
-`    if (!wasRobotEnabled) {`   `!`==not, so if wasRobotEnabled==false. The boolean `wasRobotEnabled` is used to record whether the robot was enabled last loop-it is set to the current enable state at the end of the loop.
+`    if (!wasRobotEnabled) {`   `!`==not, so if `wasRobotEnabled==false`. The boolean `wasRobotEnabled` is used to record whether the robot was enabled last loop-it is set to the current enable state at the end of the loop.
 
 `      digitalWrite(ENS_PIN, LOW);`   enables stepper motors a4988 datasheet says LOW enables, HIGH disables
 
@@ -377,7 +377,9 @@ See the [PID reference](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/PID
 
 The following lines of code set the PID tuning constants of each PID loop. The tuning values need to keep being set so that they are updated if new values are sent from the driverstation. The library supports live updating of the PID constants, which makes it faster to tune the robot.
 
-```
-    PIDA.SetTunings(kP_angle, kI_angle, kD_angle);
-    PIDS.SetTunings(kP_speed, kI_speed, kD_speed);
-```
+`    PIDA.SetTunings(kP_angle, kI_angle, kD_angle);`
+`    PIDS.SetTunings(kP_speed, kI_speed, kD_speed);`
+
+The following lines call the `Compute()` function for the two PID loops. Please see the [PID reference](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/PID-reference) page for information on the `Compute()` command from the PID library.
+
+[create an anchor](#anchors-in-markdown)
