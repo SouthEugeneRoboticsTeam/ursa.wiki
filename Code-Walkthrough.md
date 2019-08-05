@@ -359,4 +359,6 @@ The following code disables the robot if more microseconds (1/1000ths of a secon
 
 `    digitalWrite(LED_BUILTIN, (millis() % 500 < 250));`
     This line blinks the led to show that the robot is enabled - RSL style. [See the Arduino reference page for information on the digitalWrite function.](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) 
-Here's how the light is blinked: `millis()` is always counting up at a steady rate (counting milliseconds since program start), using the % (modulo) operator, which returns the remainder of a division operation, we get a number counting from 0-499 every half second, then we use the less than operator and 500/2=250 so we end up with a boolean that changes between true and false 4 times a second. 1/4 second on, 1/4 second off, repeat.
+Here's how the light is blinked: `millis()` is always counting up at a steady rate (counting milliseconds since program start), using the % (modulo) operator, which returns the remainder of a division operation, we get a number counting from 0-499 every half second, then we use the less than operator and 500/2==250 so we end up with a boolean that changes between true and false 4 times a second. 1/4 second on, 1/4 second off, repeat.
+
+The following code gets run only the first loop after the robot was disabled. `!`==not. The boolean `wasRobotEnabled` 
