@@ -14,20 +14,19 @@ This code walkthough will start with the `ursa` tab because that's where the mai
 ***
 # ursa tab
 
-The program starts by include libraries - code that someone else wrote that we can use to do various functions. 
+The program starts by including libraries - code that someone else wrote that we can use to do various functions. 
 * The `PID_v1` library (can be downloaded from [here](https://github.com/br3ttb/Arduino-PID-Library/) or installed using Arduino's library manager) nicely wraps up PID control loops which we use for balancing. Please see the [pid reference](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/PID-reference) page for a more detailed explanation of the pid loops. [PID library reference](https://playground.arduino.cc/Code/PIDLibrary/)
 * The `Wire` library is used for communicating with the I2C protocol used for the mpu6050 orientation sensor. [Arduino reference page for the wire library](https://www.arduino.cc/en/reference/wire)
-* The `driver/rmt` library provides a way to make pulses of specific lengths (used for the steppers) using a feature of the esp32. [official esp reference page for the rmt library](https://docs.espressif.com/projects/esp-idf/en/latest/api-reference/peripherals/rmt.html), [great example of how to use the rmt library](http://www.buildlog.net/blog/2017/11/esp32-sending-short-pulses-with-the-rmt/)
 * `WiFi`, `WiFiAP`, and `WiFiUdp` are libraries for using the esp32's wifi module to create an access point and send Udp messages over wifi, so the robot can be controlled remotely. [example of making a wifi network from an esp32](https://randomnerdtutorials.com/esp32-access-point-ap-web-server/)
 * The `EEPROM` library is used to store settings to memory that isn't erased when the robot is powered off. Unlike normal arduinos, esp32s don't actually have EEPROM memory; this library stores data to a section of flash memory. 
 
-In the Arduino IDE look under Sketch>Include Library to see some of the many arduino libraries available.
+In the Arduino IDE, look under Sketch > Include Library to see some of the many arduino libraries available.
 
 ***
 
 Next, we define some numbers. [See this page for a list of different types of variables.](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/variable-types)
 
-`#define` does a find and replace before the code is compiled. It is good for a number that will never be changed (at least not until you re-upload code)-it doesn't take any RAM memory. #define doesn't need a semicolon
+`#define` does a find and replace before the code is compiled. It is good for a number that will never be changed (at least not until you re-upload code)-it doesn't take any RAM memory. `#define` doesn't need a semicolon
 
 Other "constants" here are declared as variables since it is possible that someone would want to change them while the robot is running. The numbers these constants are set equal to here are just examples - the point of declaring these variables here is to make them easy to adjust.
 
@@ -35,21 +34,27 @@ Other "constants" here are declared as variables since it is possible that someo
 
 `#define MODEL_NO 0`   specifies the configuration of the robot (what features does it have that the DS should know about)
 
-`#define WiFiLossDisableIntervalMillis 100`   if no data packet has been received for this number of milliseconds, the robot disables to prevent running away
+`#define WiFiLossDisableIntervalMillis 500`   if no data packet has been received for this number of milliseconds, the robot disables to prevent running away. 1000 miliseconds in a second.
 
 `#define DACUnitsPerVolt 123.4`   Use to calibrate voltage read through voltage divider. Set so that by dividing value analogRead from voltage divider by this constant gets the voltage of the batteries. analogRead returns from 0 to 4095 corresponding to 0-3.3 volts The maximum voltage put into the input pin can't be above 3.3v
 
+`float MAX_ACCEL = 180;`   Limits the maximum change in the motor speed value per loop. `StepperSteps per Second per loop` Stepper motors will stall if they try to accelerate too fast.
+
 `float COMPLEMENTARY_FILTER_CONSTANT = .9997;`   higher = more gyro based, lower=more accelerometer based [here's one explanation of this kind of filter](https://www.pieter-jan.com/node/11) also see the explanation in the mpu tab where this constant is used
 
-`int MAX_SPEED = 4000;`   max speed (in steps/sec) that the motors can run at
+`int MAX_SPEED = 1500;`   max speed (in steps/sec) that the motors can run at
 
-`float MAX_TIP = 60;`   max angle in degrees the robot will attempt to recover from -- if passed, robot will disable
+`float MAX_TIP = 15;`   max angle in degrees that the robot can target when leaning to change speed. The output limit for the speed PID loop. Increasing this means the robot could change speed faster, but it shouldn't be so high that the motors can't accelerate fast enough to stay balanced.
+
+`float DISABLE_TIP = 50;`   max angle in degrees the robot will attempt to recover from -- if passed, robot will disable so it won't keep trying to drive if it's lying on the floor and unable to get up.
 
 `float DRIVE_SPEED_SCALER = .85;`   what proportion of MAX_SPEED the robot's target driving speed can be-some extra speed must be kept in reserve to be able to remain balanced
 
 `float TURN_SPEED_SCALER = .05;`   what proportion of MAX_SPEED can be given differently to each wheel in order to turn - controls maximum turn rate
 
-`float pitchOffset = 0.000;`   subtracted from the output in readMPU6050 so that zero pitch can correspond to balanced, not that the control loop cares. Because the MPU6050 may not be mounted in the robot perfectly or because the robot's weight might not be perfectly centered, zero may not otherwise respond to perfectly balanced.
+`float PITCH_OFFSET_CHANGE = .999994;`   The variable `pitchOffset` (see below) is adjusted by slowly moving it towards the current pitch so it ends up equaling the average pitch value, and the average pitch of a self balancing robot should be the balance point since it should accelerate forwards about as much as backwards. The closer this number is to `1` the slower the value changes.
+
+`float pitchOffset = 0.000;`   subtracted from the output in readMPU6050 so that a value of `0` for `pitch` corresponds to balanced. Because the MPU6050 may not be mounted in the robot perfectly or because the robot's weight might not be perfectly centered, zero may not otherwise respond to perfectly balanced.
 
 
 ***
@@ -57,8 +62,8 @@ Next, the pin numbers various components are connected to are defined.
 
 STEP pins are used to trigger a step (when rides from LOW to HIGH) whereas DIR pins are used to change the direction at which the motor is driven (connected to a4988 driver). 
 The ENS_PIN is wired to both motor driver chips' ENable pins, to turn on and off motors. 
-The esp32 board has a built in led on pin 2, used as a status light. 
-The VOLTAGE_PIN is the pin that is connected to the voltage divider to measure the voltage of the battery. The VOLTAGE_PIN must use ADC1, as ADC2 is incompatible with wifi use.
+The esp32 board has a built in led on pin 2, used as a status/RSL light.
+The VOLTAGE_PIN is the pin that is connected to the voltage divider to measure the voltage of the battery. The VOLTAGE_PIN must be on ADC1, as ADC2 is incompatible with wifi use.
 ```
 #define LEFT_STEP_PIN GPIO_NUM_32
 #define LEFT_DIR_PIN GPIO_NUM_33
@@ -90,6 +95,7 @@ The next constants relate to the movement detection code that waits for the robo
 
 Next we declare a "mutex," (the name comes from "mutual exclusion"). The code that receives wifi data runs in one task on one processor, and the main control task using input from that data runs in a different task on the other processor. Bad things happen if a variable is being accessed by multiple tasks at once. The mutex is a way for the tasks signal to each other whether they are using a variable.
 
+`SemaphoreHandle_t mutexReceive;`
 ***
 
 `boolean robotEnabled = false;`     declares a variable of whether the robot should enable outputs
@@ -104,11 +110,15 @@ Next we declare a "mutex," (the name comes from "mutual exclusion"). The code th
 
 `double targetPitch = 0.000;`   what angle the balancing control loop should aim for the robot to be at, the output of the speed control loop
 
-`volatile int leftMotorSpeed = 0;`   stepper ticks per second that the left motor is currently doing "[volatile](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/When-to-use-volatile)" because used in an interrupt
-`volatile int rightMotorSpeed = 0;`
-`double motorSpeedVal = 0;`   how much movement in the forwards/backwards direction the motors should move-only one set of control loops is used for balencing, not one for each motor
+`double motorSpeed = 0.000;`   how much movement in the forwards/backwards direction the motors should move-only one set of control loops is used for balancing, not one for each motor
+
+`volatile int leftMotorWriteSpeed = 0;`   stepper ticks per second that the left motor is currently doing "[volatile](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/When-to-use-volatile)" because used in an interrupt
+`volatile int rightMotorWriteSpeed = 0;`
+double motorAccel = 0;   how many stepper ticks per second per loop cycle the motors should be made to accelerate at, used as output of angle balancing loop
+
 `double speedVal = 0;`   how many stepper ticks per second the robot should try to drive at-the input to the speed control loop.
-int turnSpeedVal = 0;`  differential stepper ticks (positive=turn right, negative=turn left)
+
+`int turnSpeedVal = 0;`  differential stepper ticks (positive=turn right, negative=turn left)
 
 ***
 doubles `kP_angle`, `kI_angle`, `kD_angle` are fed to the angle PID loop as the Proportional Integral and Derivative constants for the PID loop that controls the angle that the robot tries to tilt to.
@@ -135,22 +145,6 @@ hw_timer_t *leftStepTimer = NULL;
 hw_timer_t *rightStepTimer = NULL;
 ```
 These lines declare timers that will be used to time pulses for the stepper drivers.
-
-***
-
-```
-rmt_config_t leftConfig;
-rmt_item32_t leftItems[1];
-rmt_config_t rightConfig;
-rmt_item32_t rightItems[1];
-```
-These lines hold settings for the RMT feature used to send step pulses to the motor drivers. `rmt_config` holds the configuration for the pulse set in the function setupStepperRMTs. `rmt_item32_t` holds the definition for the timing of the pulse to make.
-
-***
-
-`volatile boolean rightForwardBl = false;`
-`volatile boolean leftForwardBl = false;`
-these booleans are declared for the interrupt function running the stepper motors to use to know whether a direction change is necessary-they record which way the motor was moving. [volatile](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/When-to-use-volatile) because used in an interrupt
 
 ***
 `byte numBytesToSend` is used in the wifi code to know how many bytes the message to send is
@@ -191,11 +185,11 @@ The following lines set up the PID loops. Please see the [PID reference](https:/
 
 The arguments taken are: `PID(&Input, &Output, &Setpoint, Kp, Ki, Kd, Direction)`
 
-`PID PIDA(&pitch, &motorSpeedVal, &targetPitch, kP_angle, kI_angle, kD_angle, DIRECT);` sets up the PID for controlling robot angle
+`PID PIDA(&pitch, &motorAccel, &targetPitch, kP_angle, kI_angle, kD_angle, DIRECT);` sets up the PID for controlling robot Angle
 
-`PID PIDS(&motorSpeedVal, &targetPitch, &speedVal, kP_speed, kI_angle, kD_angle, DIRECT);` sets up the PID for controlling robot speed
+`PID PIDS(&motorSpeedVal, &targetPitch, &speedVal, kP_speed, kI_angle, kD_angle, DIRECT);` sets up the PID for controlling robot Speed
 
-
+***
 
 ***
 
@@ -241,7 +235,7 @@ These lines set the pins for controlling the stepper drivers to the low state, d
 Start the serial communication port (at a specified bits per second) used for communicating with the computer over USB. This helps with debugging because you can print the state of variables. [Arduino Serial reference](https://www.arduino.cc/reference/en/language/functions/communication/serial/) specifically print() and println() are useful. Set the serial monitor's "baud rate" (in a drop down menu at the bottom of the monitor) to the same value or you will see nothing or gibberish.
 
 `  mutexReceive = xSemaphoreCreateMutex();`
-Remember declaring this mutex? This line sets it up.
+This line sets up the mutex created earlier for avoiding conflicts around reading variables between tasks.
 
 `  sprintf(robotSSID, "SERT_URSA_%02d", ROBOT_ID);`  
 Create unique network SSID consisting of `"SERT_URSA_<ROBOT_ID>"` and put it in the char array `robotSSID` to be given to the wifi access point starting function.
@@ -262,9 +256,8 @@ sprintf(output, "SERT_URSA_%02d", ID);
 try it [here](https://www.onlinegdb.com/Sy-hih0Wr)
 
 
-
 `  EEPROM.begin(64);`
-Start the EEPROM library, with 64 bytes of storage. If many more settings are added, increase the bytes here.
+Start the EEPROM library, with 64 bytes of storage. If many more settings are added, increase the bytes here as necessary.
 
 `  PIDA.SetMode(MANUAL);`
 turn the angle PID loop off. see the pid reference page
@@ -272,28 +265,20 @@ turn the angle PID loop off. see the pid reference page
 `  PIDS.SetMode(MANUAL);`
 turn the speed PID loop off
 
-`  PIDA.SetSampleTime(1);`
-Tell the angle PID loop how often to run (in milliseconds) We have to call `PID.Compute()` at least this often. The interval (currently 1 millisecond) needs to be longer than how long long it takes to run loop or the "promise" made to the PID loop about how much to run `PID.Compute` isn't kept.
+`  PIDA.SetSampleTime(10);`
+Tell the angle PID loop how often to run (in milliseconds) We have to call `PID.Compute()` at least this often. The interval (currently 10 millisecond) needs to be longer than how long long it takes to run loop or the "promise" made to the PID loop about how often to run `PID.Compute` isn't kept.
 
 `  PIDS.SetSampleTime(1);`
 Tell the angle PID loop how often to run (in milliseconds) We have to call `PID.Compute()` at least this often.
 
-
-`  PIDA.SetOutputLimits(-MAX_SPEED, MAX_SPEED);`
-
-
+`  PIDA.SetOutputLimits(-MAX_ACCEL, MAX_ACCEL);`
+The output of the Angle PID loop is what acceleration to change the motor speed at. Acceleration changes tip, velocity by itself doesn't make the robot tip.
 
 `  PIDS.SetOutputLimits(-MAX_TIP, MAX_TIP);`
-
-
+Tell the Speed PID loop how far it can ask the Angle PID loop to tip the robot while trying to change speed.
 
 `  recallSettings();`
-
-
-
-`  setupStepperRMTs();`
-
-
+Recall variables that were stored to EEPROM so that settings aren't lost after a power cycle.
 
 `  setupMPU6050();`
 This function starts the connection to the MPU6050 gyro/accelerometer board using the I2C Wire library, and tells the MPU6050 some settings to use.
@@ -302,20 +287,17 @@ This function starts the connection to the MPU6050 gyro/accelerometer board usin
    This function averages some gyro readings so later the readings can be calibrated to zero. This function blocks until the robot is held still, so the robot needs to be set flat on the ground before startup will finish. See the mpu tab.
 
 `  setupWifi();`
-
-
+This function, defined in the `wifi` tab (see wifi section below for details), starts the wifi connection with the right settings and also starts a second task for the wifi code to run in.
 
 `  setupStepperTimers();`
-
-
+This function, defined in the `stepper` tab, starts two timers that will be used for timing motor steps, and attaches them to the functions that cause a step. See the the stepper section below for details.
 
 `  digitalWrite(LED_BUILTIN, LOW);`
-
-
 
 `}` 
 This brace closes `void setup()`. This is the end of the setup function.
 
+***
 
 ***
 
