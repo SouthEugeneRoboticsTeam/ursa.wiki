@@ -379,8 +379,13 @@ The following lines of code set the PID tuning constants of each PID loop. The t
 `    PIDA.SetTunings(kP_angle, kI_angle, kD_angle);`
 `    PIDS.SetTunings(kP_speed, kI_speed, kD_speed);`
 
-The following lines call the `Compute()` function for the two PID loops. Please see the [PID reference](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/PID-reference) page for information on the `Compute()` command from the PID library.
-
+The following lines call the `Compute()` function for the two PID loops. Please see the [PID reference](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/PID-reference) page for more information on the `Compute()` command from the PID library and how it is used here.
+The compute function runs the PID calculation of how the output value should be changed to try to get the input value closer to the setpoint. 
 `    PIDA.Compute();`
 
+The angle controlling PID changes the `motorAccel` variable that the PID loop was set up with earlier. The output needs to be acceleration because that's how to change the tip angle of a self balancing robot.
+
 `    PIDS.Compute();`
+
+The speed controlling PID changes the `targetPitch` variable as its output, and that is the input to the angle controlling loop.
+
