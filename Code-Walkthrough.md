@@ -417,13 +417,47 @@ The following lines adjust the delay of the timers controlling the step pulses s
 
 `if (abs(leftMotorWriteSpeed) >= 1) {`   if the left motor speed is not zero, run the next line that will make the motor move.
 
-`timerAlarmWrite(leftStepTimer, 1000000 / abs(leftMotorWriteSpeed), true);`   This function sets how many timer ticks should go by between the alarm triggering its attached function.
+`timerAlarmWrite(leftStepTimer, 1000000 / abs(leftMotorWriteSpeed), true);`   This function sets how many timer ticks should go by between the alarm triggering its attached function. The timer ticks at 1MHz (milliseconds, 1000000 times per second) so taking 1000000 and dividing it by how many times per second the motor should step gives a time in milliseconds for the timer.
 
-    } else {
-      timerAlarmWrite(leftStepTimer, 1e17, true);  // don't step
-    }
+`    } else {` if the motor shouldn't move
+
+`      timerAlarmWrite(leftStepTimer, 1e17, true);`   don't step (technically this doesn't tell it to stop stepping, it tells it to step once every three thousand years)
+
+`    }`
+
+same for right motor
+
+```
     if (abs(rightMotorWriteSpeed) >= 1) {
       timerAlarmWrite(rightStepTimer, 1000000 / abs(rightMotorWriteSpeed), true);  // 1Mhz / # =  rate
     } else {
       timerAlarmWrite(rightStepTimer, 1e17, true);  // don't step
     }
+```
+
+The next lines make the timers run, but luckily don't reset the counting. 
+
+```
+    timerAlarmEnable(leftStepTimer);
+    timerAlarmEnable(rightStepTimer);
+```
+
+`  } else {` 
+This is the end of the code that runs conditionally when the robot is enabled. The following code runs when the robot is disabled and turns off the motors
+
+`    digitalWrite(LED_BUILTIN, HIGH);`
+
+   
+`    PIDA.SetMode(MANUAL);`   
+`    PIDS.SetMode(MANUAL);`   
+`    timerAlarmWrite(leftStepTimer, 1e17, true);`   
+timerAlarmWrite(rightStepTimer, 1e17, true);  // 1Mhz / # =  rate
+`    timerAlarmEnable(leftStepTimer);
+`    timerAlarmEnable(rightStepTimer);
+`    leftMotorWriteSpeed = 0;   
+` rightMotorWriteSpeed = 0;
+`    targetPitch = 0;
+`    motorAccel = 0;
+`    motorSpeed = 0;
+`    digitalWrite(ENS_PIN, HIGH);  // disables stepper motors
+`  }
