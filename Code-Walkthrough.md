@@ -445,19 +445,51 @@ The next lines make the timers run, but luckily don't reset the counting.
 `  } else {` 
 This is the end of the code that runs conditionally when the robot is enabled. The following code runs when the robot is disabled and turns off the motors
 
-`    digitalWrite(LED_BUILTIN, HIGH);`
-
+`    digitalWrite(LED_BUILTIN, HIGH);`   
+RSL solid on to signal powered on and disabled
    
-`    PIDA.SetMode(MANUAL);`   
+`    PIDA.SetMode(MANUAL);`  
+Turn off angle PID loop because we don't want to control the motors while disabled. See the PID reference for information on the PID library and this function. 
+ 
 `    PIDS.SetMode(MANUAL);`   
+Turn off speed PID loop.
+
 `    timerAlarmWrite(leftStepTimer, 1e17, true);`   
-timerAlarmWrite(rightStepTimer, 1e17, true);  // 1Mhz / # =  rate
-`    timerAlarmEnable(leftStepTimer);
-`    timerAlarmEnable(rightStepTimer);
-`    leftMotorWriteSpeed = 0;   
-` rightMotorWriteSpeed = 0;
-`    targetPitch = 0;
-`    motorAccel = 0;
-`    motorSpeed = 0;
-`    digitalWrite(ENS_PIN, HIGH);  // disables stepper motors
-`  }
+Make the timer (almost) never trigger a step
+
+`    timerAlarmWrite(rightStepTimer, 1e17, true);`
+Make the timer (almost) never trigger a step
+
+`    timerAlarmEnable(leftStepTimer);`   Makes the timer run at the set rate. As the motors get disabled it doesn't matter what the timers are set to and it matters even less if they actually are enabled to step.
+`    timerAlarmEnable(rightStepTimer);`   
+
+`    leftMotorWriteSpeed = 0;`   
+Reset the `leftMotorWriteSpeed` to zero so the motors start from stopped when the robot is restarted.
+
+`    rightMotorWriteSpeed = 0;` 
+Reset right, just like left. The angle PID loop controls acceleration, never speed, and the robot's motors will be stopped when it first gets enabled, so the speed value should be reset.
+
+`    targetPitch = 0;`   
+Reset the `targetPitch` variable to 0.
+
+`    motorAccel = 0;`   
+Reset the `motorAccel` variable to 0.
+
+`    motorSpeed = 0;`   
+Set the `motorSpeed` variable (input from DS) to 0.
+
+Some of those variable resets were probably unnecessary, but harmless.
+
+`    digitalWrite(ENS_PIN, HIGH);`   
+disable the a4988 stepper drivers so power to the motors is turned off
+
+`  }`   end of code run conditionally if disabled
+
+`  wasRobotEnabled = robotEnabled;`   record whether the robot was enabled for the next loop
+
+`}`   end of `void loop()` function!
+
+***
+
+***
+
