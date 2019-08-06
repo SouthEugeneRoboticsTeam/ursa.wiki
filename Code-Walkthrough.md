@@ -389,3 +389,41 @@ The angle controlling PID changes the `motorAccel` variable that the PID loop wa
 
 The speed controlling PID changes the `targetPitch` variable as its output, and that is the input to the angle controlling loop.
 
+`   motorSpeed += constrain(motorAccel, -MAX_ACCEL, MAX_ACCEL);`
+   This line adds `motorAccel` to the current `motorSpeed` after limiting it to within `MAX_ACCEL` It's the acceleration to speed conversion.
+
+`    motorSpeed = constrain(motorSpeed, -MAX_SPEED, MAX_SPEED);`
+   This line limits the range of `motorSpeed` to within `MAX_SPEED` as a motor can't accelerate to unlimited speed.
+
+`    leftMotorWriteSpeed = constrain(motorSpeed + turnSpeedVal, -MAX_SPEED, MAX_SPEED);`
+   combine `turnSpeedVal` and the motor speed required for forwards/backwards movement and set the speed for the left motor so the robot can move and turn and again limit the speed to within the motor's limits
+`    rightMotorWriteSpeed = constrain(motorSpeed - turnSpeedVal, -MAX_SPEED, MAX_SPEED);` just like for the left motor's speed, but  as a positive `turnSpeedVal` means a turn to the right requiring the right wheel to slow down, `turnSpeedVal` is subtracted from `motorSpeed` instead of added like for the left motor.
+
+The following lines set the pins telling the stepper drivers which way to turn the motor.
+```
+    if (leftMotorWriteSpeed >= 0) {
+      digitalWrite(LEFT_DIR_PIN, HIGH);
+    } else {
+      digitalWrite(LEFT_DIR_PIN, LOW);
+    }
+    if (rightMotorWriteSpeed >= 0) {
+      digitalWrite(RIGHT_DIR_PIN, HIGH);
+    } else {
+      digitalWrite(RIGHT_DIR_PIN, LOW);
+    }
+```
+
+The following lines adjust the delay of the timers controlling the step pulses so they pulse however many times per second the motorWriteSpeed variables call for.
+
+`if (abs(leftMotorWriteSpeed) >= 1) {`   if the left motor speed is not zero, run the next line that will make the motor move.
+
+`timerAlarmWrite(leftStepTimer, 1000000 / abs(leftMotorWriteSpeed), true);`   This function sets how many timer ticks should go by between the alarm triggering its attached function.
+
+    } else {
+      timerAlarmWrite(leftStepTimer, 1e17, true);  // don't step
+    }
+    if (abs(rightMotorWriteSpeed) >= 1) {
+      timerAlarmWrite(rightStepTimer, 1000000 / abs(rightMotorWriteSpeed), true);  // 1Mhz / # =  rate
+    } else {
+      timerAlarmWrite(rightStepTimer, 1e17, true);  // don't step
+    }
