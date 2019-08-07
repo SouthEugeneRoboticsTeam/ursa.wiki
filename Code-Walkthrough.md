@@ -493,3 +493,51 @@ disable the a4988 stepper drivers so power to the motors is turned off
 
 ***
 
+
+### `byte createDataToSend() {`
+This function gets called by the wifi code, and is where functions for adding variables to a buffer of bytes to send go. 
+
+`  byte counter = 0;`
+This counter variable is used to keep track of what element of the array to be sent over wifi should be the starting point for adding the next variable.
+
+To have a variable sent, use the function corresponding to the variable type and pass the variable and the counter in. `addBoolToBuffer` sends a boolean, `addByteToBuffer` sends a byte, `addIntToBuffer` sends an int, and `addFloatToBuffer` sends a float. See the wifi tab for the declarations of these functions. See the[variable types page](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/Variable-Types) for information on different variable types.
+
+```
+  addBoolToBuffer(robotEnabled, counter);
+  addBoolToBuffer(tipped, counter);
+  addByteToBuffer(ROBOT_ID, counter);
+  addByteToBuffer(MODEL_NO, counter);
+  addFloatToBuffer(pitch, counter);
+  addByteToBuffer(voltage, counter);
+  addIntToBuffer(leftMotorWriteSpeed, counter);
+  addIntToBuffer(rightMotorWriteSpeed, counter);
+  addFloatToBuffer(targetPitch, counter);
+  addFloatToBuffer(pitchOffset, counter);
+```
+`  addByteToBuffer(numSendAux, counter);`   how many bytes of extra data will be sent from `auxSendArray`
+
+`  for (int i = 0; i < numSendAux; i++) {`   send `numSendAux` number of bytes from `auxSendArray` See [the Arduino reference page for the for loop](https://www.arduino.cc/reference/en/language/structure/control-structure/for/) for more information on that command.
+
+`    addByteToBuffer(auxSendArray[i], counter);`   send extra data in `auxSendArray`
+`  }`   end of for loop
+
+`  if (saverecallState == 1) {`   a 1 for `saverecallState` is a signal from the DS that it wants to be told the values of the settings the robot has stored to EEPROM.
+
+`    recallSettings();`   call a function, defined in the `saverecall` tab that reads the settings out of EEPROM
+
+Send all the setting variables:
+```
+    addBoolToBuffer(true, counter);
+    addFloatToBuffer(kP_angle, counter);
+    addFloatToBuffer(kI_angle, counter);
+    addFloatToBuffer(kD_angle, counter);
+    addFloatToBuffer(kP_speed, counter);
+    addFloatToBuffer(kI_speed, counter);
+    addFloatToBuffer(kD_speed, counter);
+```
+`  } else {`   If `saverecallState` does not equal 1...
+`    addBoolToBuffer(false, counter);`   
+  }
+
+  return counter;
+}
