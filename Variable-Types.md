@@ -1,15 +1,15 @@
-boolean
+`boolean`: true/false
 
-byte
+`byte`: 0-255
 
-char
+`char`: 
 
-int
+`int`: 4 bytes on an esp32
 
-long
+`long`:
 
-unsigned modifier 
+`unsigned modifier`: only positive numbers, no negative sign
 
-float
+`float` 4 bytes on an esp32
 
-double
+`double`
