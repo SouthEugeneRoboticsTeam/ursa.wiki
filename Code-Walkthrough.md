@@ -536,8 +536,54 @@ Send all the setting variables:
     addFloatToBuffer(kD_speed, counter);
 ```
 `  } else {`   If `saverecallState` does not equal 1...
-`    addBoolToBuffer(false, counter);`   
-  }
 
-  return counter;
+`    addBoolToBuffer(false, counter);`   
+
+`  }`
+
+`  return counter;`   This function returns the number of bytes used back to the code that called it.
+`}`   End of function for collecting bytes to send
+
+***
+
+### `void parseDataReceived() {`   This function is where functions that read variables out of the wifi buffer should go. It gets called from the `wifi` tab.
+
+The function names are pretty self explanatory, use the one for the variable type you want to read and give it the counter so it knows where to read from (It increments the counter however many bytes it reads (however many bytes the variable takes)).
+
+`  byte counter = 0;`   
+
+`  enable = readBoolFromBuffer(counter);`   
+
+`  speedVal = map(readByteFromBuffer(counter), 200, 0, -MAX_SPEED * DRIVE_SPEED_SCALER, MAX_SPEED * DRIVE_SPEED_SCALER);`   
+
+`  turnSpeedVal = map(readByteFromBuffer(counter), 0, 200, -MAX_SPEED * TURN_SPEED_SCALER, MAX_SPEED * TURN_SPEED_SCALER);`   
+
+`  numAuxRecv = readByteFromBuffer(counter);`   how many bytes of control data for extra things
+
+```
+  for (int i = 0; i < numAuxRecv; i++) {
+    auxRecvArray[i] = readByteFromBuffer(counter);
+  }
+```
+
+
+
+```
+  if (readBoolFromBuffer(counter)) {
+    kP_angle = readFloatFromBuffer(counter);
+    kI_angle = readFloatFromBuffer(counter);
+    kD_angle = readFloatFromBuffer(counter);
+    kP_speed = readFloatFromBuffer(counter);
+    kI_speed = readFloatFromBuffer(counter);
+    kD_speed = readFloatFromBuffer(counter);
+  }
+```
+
+`  saverecallState = readByteFromBuffer(counter);`   
+
+`  if (saverecallState == 2) {`   
+
+`    saveSettings();`   
+
+`  }`   
 }
