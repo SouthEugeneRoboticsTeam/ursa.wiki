@@ -657,9 +657,11 @@ A command is set by beginning a transmission, writing a byte (written here in he
 
 [reference for the mpu6050's registers](https://www.invensense.com/wp-content/uploads/2015/02/MPU-6000-Register-Map1.pdf)
 
+The sensor's I2C address is 0x68, this is used in `beginTransmission`
+
 wake up the sensor:
 ```
-  Wire.beginTransmission(0x68);
+  Wire.beginTransmission(0x68);  //begin communication with sensor with address 0x68
   Wire.write(0x6B);  //which register
   Wire.write(0);  //setting value
   Wire.endTransmission(true);
@@ -668,8 +670,8 @@ wake up the sensor:
 set the gyroscope range to 1000 deg/sec 0x10=1000 0x18=2000
 ```
   Wire.beginTransmission(0x68);
-  Wire.write(0x1B);
-  Wire.write(0x10);
+  Wire.write(0x1B);  //register
+  Wire.write(0x10);  //value
   Wire.endTransmission(true);
 ```
 
@@ -691,18 +693,33 @@ Change sensor's buffering setting
 
 `}` end of mpu setup function
 
-`void readMPU6050() {`
-  Wire.beginTransmission(0x68);
-  Wire.write(0x3B);  // location of first byte of data
-  Wire.endTransmission(false);
-  Wire.requestFrom(0x68, 14, true);  // ask for accel and gyro data bytes
-  accelerationX = Wire.read() << 8 | Wire.read();  // read two bytes and put them together into a sixteen bit integer value
-  accelerationY = Wire.read() << 8 | Wire.read();
-  accelerationZ = Wire.read() << 8 | Wire.read();
-  Wire.read(); Wire.read();  // throw away temperature, it's annoying they put it in the middle here
+`void readMPU6050() {`   
+This function gets called every loop, and reads the mpu6050 sensor's accelerometer and gyroscope, and calculates a pitch value.
+
+`  Wire.beginTransmission(0x68);`   start communication to the mpu6050
+
+`  Wire.write(0x3B);`  send address location for first byte of orientation data
+
+`  Wire.endTransmission(false);`   next data will be asked for from the previously sent address
+
+`  Wire.requestFrom(0x68, 14, true);`   ask the MPU6050 for accelerometer and gyroscope data bytes. With accel and gyro each having 3 axes, that is 6 values, each value is a two byte integer, and there's two more bytes for a temperature reading that is stuck in the middle- request 14 bytes.
+
+`  accelerationX = Wire.read() << 8 | Wire.read();`   read two bytes and put them together into a sixteen bit integer value
+
+`  accelerationY = Wire.read() << 8 | Wire.read();`   read next two bytes and put together y accel value
+
+`  accelerationZ = Wire.read() << 8 | Wire.read();`
+
+`  Wire.read(); Wire.read();`   read and throw away temperature bytes, it's annoying they put it in the middle here
+
+rotation (gyroscope) values now:
+
+```
   rotationX = Wire.read() << 8 | Wire.read();
   rotationY = Wire.read() << 8 | Wire.read();
   rotationZ = Wire.read() << 8 | Wire.read();
+```
+
   rotationDPS_X = (rotationX - rotationOffsetX) * 1000.00 / 32766;  // zero gyro with offset values recorded on startup and convert to degrees per second
   rotationDPS_Y = (rotationY - rotationOffsetY) * 1000.00 / 32766;
   rotationDPS_Z = (rotationZ - rotationOffsetZ) * 1000.00 / 32766;
