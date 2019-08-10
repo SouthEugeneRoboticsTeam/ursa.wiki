@@ -548,28 +548,30 @@ Send all the setting variables:
 
 ### `void parseDataReceived() {`   This function is where functions that read variables out of the wifi buffer should go. It gets called from the `wifi` tab.
 
-The function names are pretty self explanatory, use the one for the variable type you want to read and give it the counter so it knows where to read from (It increments the counter however many bytes it reads (however many bytes the variable takes)).
+The function names are pretty self explanatory, use the one for the variable type you want to read and give it the counter so it knows where to read from (It increments the counter however many bytes it reads (however many bytes the variable is)).
 
-`  byte counter = 0;`   
+`  byte counter = 0;`  make a counter variable equal 0 to count byte array locations.
 
-`  enable = readBoolFromBuffer(counter);`   
+`  enable = readBoolFromBuffer(counter);`   read from the DS whether it is telling the robot to enable or disable.
 
 `  speedVal = map(readByteFromBuffer(counter), 200, 0, -MAX_SPEED * DRIVE_SPEED_SCALER, MAX_SPEED * DRIVE_SPEED_SCALER);`   
+The forwards backwards speed control is sent from the DS as a byte with 200=full forwards 100=stopped and 0=full backwards. Maybe this can be fixed later, but currently a negative motor drive speed value is forwards (forwards is direction lean to go positive). The maximum motor speed is scaled down by the drive speed scaler so there's a bit of reserve speed to accelerate into to remain balanced even when the robot is told by the driver station to drive its fastest.
 
 `  turnSpeedVal = map(readByteFromBuffer(counter), 0, 200, -MAX_SPEED * TURN_SPEED_SCALER, MAX_SPEED * TURN_SPEED_SCALER);`   
+Read the turn control value from the DS (0=turn left 100=straight 200=turn right) and scale it to motor speed.
 
-`  numAuxRecv = readByteFromBuffer(counter);`   how many bytes of control data for extra things
+`  numAuxRecv = readByteFromBuffer(counter);`   read how many bytes of control data to expect to recieve next for extra things
 
+The following code reads `numAuxRecv` number of bytes and puts them in the `auxRecvArray` to be used.
 ```
   for (int i = 0; i < numAuxRecv; i++) {
     auxRecvArray[i] = readByteFromBuffer(counter);
   }
 ```
 
-
+`  if (readBoolFromBuffer(counter)) {`   If the driverstation says it will send new PID setting values...read the values and update the settings.
 
 ```
-  if (readBoolFromBuffer(counter)) {
     kP_angle = readFloatFromBuffer(counter);
     kI_angle = readFloatFromBuffer(counter);
     kD_angle = readFloatFromBuffer(counter);
@@ -579,53 +581,63 @@ The function names are pretty self explanatory, use the one for the variable typ
   }
 ```
 
-`  saverecallState = readByteFromBuffer(counter);`   
+`  saverecallState = readByteFromBuffer(counter);`   Read the byte used by the DS to signal what to do about saving or recalling settings from EEPROM.
 
-`  if (saverecallState == 2) {`   
+`  if (saverecallState == 2) {`   2=save settings to EEPROM
 
-`    saveSettings();`   
+`    saveSettings();`   This function, defined in the `saverecall` tab, writes all setting values to EEPROM.
 
 `  }`   
+
+
 `}`   the end of the `parseDataReceived` function, and the end of the `ursa` tab!!
 
 # `stepper` tab
 
-`void IRAM_ATTR onLeftStepTimer() {`   Interrupt function called by timer
+`void IRAM_ATTR onLeftStepTimer() {`   This function is the Interrupt Service Routine attached to the left stepper timer that the timer calls when it's time to make the left motor step. `IRAM_ATTR` makes the code for this function get stored in RAM instead of Flash memory like most of the program instructions - This means the function is very quickly accessible to the cpu so the interrupt routine can run quickly.
 
-`  digitalWrite(LEFT_STEP_PIN, HIGH);`
+The following lines of code send a pulse from the step pin to the a4988 motor driver to signal it to step. First the pin is pulled high, then there needs to be a short pause for the pulse to register with the driver and then the pin is pulled back to low. A full microsecond is more than what's required for the driver, but it is difficult to make a shorter delay. A delay in an interrupt routine is bad practice, but it is effective and simple.
 
-`  delayMicroseconds(1);`
+```
+  digitalWrite(LEFT_STEP_PIN, HIGH);
+  delayMicroseconds(1);
+  digitalWrite(LEFT_STEP_PIN, LOW);
+```
 
-`  digitalWrite(LEFT_STEP_PIN, LOW);`
+`}`   end of left step ISR
 
-`}`
+`void IRAM_ATTR onRightStepTimer() {`   right step ISR
 
-`void IRAM_ATTR onRightStepTimer() {`   Interrupt function called by timer
-
-`  digitalWrite(RIGHT_STEP_PIN, HIGH);`
-
-`  delayMicroseconds(1);`
-
-`  digitalWrite(RIGHT_STEP_PIN, LOW);`
-
-`}`
-
-`void setupStepperTimers() {`
-
-`  leftStepTimer = timerBegin(2, 80, true);`  // 80Mhz / 80  = 1Mhz, 1microsecond
-
-`  rightStepTimer = timerBegin(3, 80, true);`  // 80Mhz / 80  = 1Mhz, 1microsecond
-
-`  timerAttachInterrupt(leftStepTimer, &onLeftStepTimer, true);`
-
-`  timerAttachInterrupt(rightStepTimer, &onRightStepTimer, true);`
-
-`  timerAlarmWrite(leftStepTimer, 1e17, true);`  // 1Mhz / # =  rate // practically never
-
-`  timerAlarmWrite(rightStepTimer, 1e17, true);`  // 1Mhz / # =  rate
-
-`  timerAlarmEnable(leftStepTimer);`
-
-`  timerAlarmEnable(rightStepTimer);`
+```  
+  digitalWrite(RIGHT_STEP_PIN, HIGH);
+  delayMicroseconds(1);
+  digitalWrite(RIGHT_STEP_PIN, LOW);
+```
 
 `}`
+
+
+`void setupStepperTimers() {`   This function gets called on startup in `void setup()` and contains the code for setting up and starting the stepper pulse timers.
+
+`  leftStepTimer = timerBegin(2, 80, true);`   Initialize the left timer
+
+`  timerBegin` takes three parameters: what number hardware timer to use (0-3), what "prescaler" to devide the 80Mhz clock rate by to get the timer rate used later when setting how many ticks to wait before triggering the timer, and `true`, we want the timer to repeat.
+
+`  rightStepTimer = timerBegin(3, 80, true);`   Initialize the right timer with timer 3  // 80Mhz / 80  = 1Mhz, 1microsecond
+
+The following lines attach the timers to the functions to be called when the timers trigger.
+```
+  timerAttachInterrupt(leftStepTimer, &onLeftStepTimer, true);
+  timerAttachInterrupt(rightStepTimer, &onRightStepTimer, true);
+```
+
+Setup the timers to trigger, but for now with a delay that is practically never, and enable them.
+```
+  timerAlarmWrite(leftStepTimer, 1e17, true);  // 1Mhz / # =  rate // practically never
+  timerAlarmWrite(rightStepTimer, 1e17, true);  // 1Mhz / # =  rate
+  timerAlarmEnable(leftStepTimer);
+  timerAlarmEnable(rightStepTimer);
+```
+
+`}` the end of the `setupStepperTimers` function and the end of the `stepper` tab!
+
