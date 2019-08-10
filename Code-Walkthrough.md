@@ -1,6 +1,6 @@
 _Note To Editors: instead of adding massive comments in the code, put your overly detailed explanations here. If it is a more general reference, make a separate page and link to it (like the PID reference). Please try to keep this explanation up to date as changes are made in URSA's code._
 
-If you find a command in this code you don't know about, I recommend checking this great [Arduino reference page](https://www.arduino.cc/reference/en/). If the Arduino site doesn't answer your question, try googling. If you have never programmed with Arduino/C++ before, you might find it helpful to look at a few smaller example programs first.
+If this is your first introduction to Arduino (welcome!), or if you find a command in this code you don't know about, I recommend checking this great [Arduino reference page](https://www.arduino.cc/reference/en/). If the Arduino site doesn't answer your question, try googling.
 
 
 **Welcome to an explanation of the code running on the URSA robot!**
