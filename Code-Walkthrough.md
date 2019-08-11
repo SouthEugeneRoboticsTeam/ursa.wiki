@@ -843,14 +843,15 @@ Now the measurement of the actual rotationOffset values can be done since the ro
     rotationZ = Wire.read() << 8 | Wire.read();
 ```
 The first part of taking an average is summing all the reads together.
+```
     rotationOffsetX += rotationX;
     rotationOffsetY += rotationY;
     rotationOffsetZ += rotationZ;
 ```
 
-`    delay(10 + i / 5);`   Add some time between reads, changing the delay each time a bit to be less likely to be thrown by a periodic oscillation. Does it work better? who knows. Does it work, is it harmless and does it look fancy? yes.
+`    delay(10 + i / 5);`   Add some time between reads, changing the delay each time a bit to be less likely to be thrown by a periodic oscillation. Does it work better? maybe. Is it harmless, does the calibration work overall and does it look fancy? yes.
 
-`  }` end of for loop summing 50 measurements
+`  }` end of the for loop summing 50 measurements
 
 To get the average, the sum has to be divided by the number of reads that were taken.
 ```
@@ -929,6 +930,8 @@ The wifi tab contains the code that lets the robot communicate with the driver s
 
 Next are the functions for reading and writing various kinds of variables into an array of bytes. These functions are used in `createDataToSend()` and `parseDataRecieved()` to easily send and recieve variables.
 
+You may want to review [variable types](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/Variable-Types) before continuing.
+
 The following function reads the value stored in the array `recvdData` at the position `pos` converts to a boolean and returns it from the function.
 
 `boolean readBoolFromBuffer(byte &pos) {`   declare the function `readBoolFromBuffer` as returning a `boolean` variable and taking the input of a byte. The input byte is used to keep track of what position in the array the reading is up to. Pointers are used here so that the function gets the memory location of the input variable, not just the value so that the variable can be changed by the function. 
@@ -940,7 +943,6 @@ The following function reads the value stored in the array `recvdData` at the po
 `  return (msg == 1);`   if the read value is `1`, return a boolean of `true`, otherwise (if it was set to `0`) return `false`. A function returning a variable, kind of makes itself equal to that variable. Like in math f(x) could equal a number.
 
 `}`   end of read boolean function
-
 
 
 The following function reads the value stored in the array `recvdData` at the position `pos` and returns the byte from the function.
@@ -965,31 +967,41 @@ This function has some added complexity. An `int` type variable on an esp32 is m
     byte b[4];
     int v;
   } d;
-```   `d` is the union, `d.b` acceses the byte array, `d.v` acceses the `int`
+```
+`d` is the union, `d.b` acceses the byte array, `d.v` acceses the `int`
 
 `  for (int i = 0; i < 4; i++) {`   loop through the 4 bytes, read 4 bytes from the array and fill the 4 byte union array
-`    d.b[i] = recvdData[pos];`   read the byte at the current position in pos and put it into the union's byte array.
-`    pos++;`   step the counter forward to get the next position in the array next time.
-`  }`
 
-`  return d.v;`   return the int form of union d
+`    d.b[i] = recvdData[pos];`   read the byte at the current position in pos and put it into the union's byte array.
+
+`    pos++;`   step the counter forward to get the next position in the array next time around.
+
+`  }`   close `for`
+
+`  return d.v;`   return the int form of union d. Values of an array have been converted into a variable.
+
 `}`
 
 
+The following function reads 4 values stored in the array `recvdData` starting at the position `pos` and assembles and returns a `float` type value from the function.
 
+float readFloatFromBuffer(byte &pos) {   declare a function `readFloatFromBuffer` as returning a `float` variable.
+`  union {`   translate between two variable types (equal size, but one's 4 bytes in an array, and one's a 4 byte float) 
 
-float readFloatFromBuffer(byte &pos) {  // return float from 4 bytes starting at pos position in recvdData
-  union {  // this lets us translate between two variable types (equal size, but one's 4 bytes in an array, and one's a 4 byte float) Reference for unions: https:// www.mcgurrin.info/robots/127/
-    byte b[4];
-    float v;
-  } d;  // d is the union, d.b acceses the byte array, d.v acceses the float
+`    byte b[4];`
+`    float v;`
+`  } d;`
+   d is the union, d.b acceses the byte array, d.v acceses the float
 
+Step through 4 times reading bytes and filling the union's array
+```
   for (int i = 0; i < 4; i++) {
     d.b[i] = recvdData[pos];
     pos++;
   }
+```
 
-  return d.v;
+`  return d.v;` return the float form of union d
 }
 
 void addBoolToBuffer(boolean msg, byte &pos) {  // add a boolean to the tosendData array
