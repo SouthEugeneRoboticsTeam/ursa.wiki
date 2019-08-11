@@ -824,27 +824,38 @@ Now the measurement of the actual rotationOffset values can be done since the ro
   rotationOffsetZ = 0;
 ```
 
-`  digitalWrite(LED_BUILTIN, LOW);` Set the light off for the final zeroing stage. 
+`  digitalWrite(LED_BUILTIN, LOW);` Set the light off for the final zeroing stage to indicate that the robot has been held still enough.
 
-  for (int i = 0; i < 50; i++) {  // run the following code 50 times so we can get many measurements to average into an offset value
+`  for (int i = 0; i < 50; i++) {`   Run the following code 50 times so we can get many measurements to average into an offset value.
+```
     Wire.beginTransmission(0x68);
     Wire.write(0x3B);
     Wire.endTransmission(false);
     Wire.requestFrom(0x68, 14, true);
-    accelerationX = Wire.read() << 8 | Wire.read();  // same reading code as earlier
+    accelerationX = Wire.read() << 8 | Wire.read();
     accelerationY = Wire.read() << 8 | Wire.read();
     accelerationZ = Wire.read() << 8 | Wire.read();
     Wire.read(); Wire.read();  // throw away temperature
     rotationX = Wire.read() << 8 | Wire.read();
     rotationY = Wire.read() << 8 | Wire.read();
     rotationZ = Wire.read() << 8 | Wire.read();
-    rotationOffsetX += rotationX;  // add all the reads together
+```
+The first part of taking an average is summing all the reads together.
+    rotationOffsetX += rotationX;
     rotationOffsetY += rotationY;
     rotationOffsetZ += rotationZ;
-    delay(10 + i / 5);  // add some time between reads, changing the delay each time a bit to be less likely to be thrown by a periodic oscillation
-  }
+```
 
-  rotationOffsetX /= 50;  // devide by the number of reads that were taken to get an average value
+`    delay(10 + i / 5);`   Add some time between reads, changing the delay each time a bit to be less likely to be thrown by a periodic oscillation. Does it work better? who knows. Does it work, is it harmless and does it look fancy? yes.
+
+`  }` end of for loop summing 50 measurements
+
+To get the average, the sum has to be divided by the number of reads that were taken.
+```
+  rotationOffsetX /= 50;
   rotationOffsetY /= 50;
   rotationOffsetZ /= 50;
-}
+```
+`}` the end of the zeroMPU6050 function and the end of the mpu tab.
+
+# `wifi` tab
