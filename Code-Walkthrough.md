@@ -5,7 +5,7 @@ If this is your first introduction to Arduino (welcome!), or if you find a comma
 
 **Welcome to an explanation of the code running on the URSA robot!**
 
-The code for the robot is divided into 5 files, to contain related code and avoid a single very long file. There is the `ursa` tab for all the main code, the `mpu` tab for MPU6050 reading and orientation code, the `saverecall` tab with code for saving and recalling settings to memory, the `stepper` tab with code for running the stepper motors and the `wifi` tab for the wifi code.
+The code for the robot is divided into 5 files, to contain related code and avoid a single very long file. There is (in the order the tabs are explained on this page) the `ursa` tab for all the main code, the `stepper` tab with code for running the stepper motors, the `mpu` tab for MPU6050 reading and orientation code, the `wifi` tab for the wifi code, and the `saverecall` tab with code for saving and recalling settings to memory.
 
 There are comments throughout the code (words after //) used to explain some of what's happening, and while some of this reference is just those same comments, some of this reference should be more in depth.
 
@@ -720,29 +720,56 @@ rotation (gyroscope) values now:
   rotationZ = Wire.read() << 8 | Wire.read();
 ```
 
-  rotationDPS_X = (rotationX - rotationOffsetX) * 1000.00 / 32766;  // zero gyro with offset values recorded on startup and convert to degrees per second
+In the following lines, a `rotationOffset` value that was found for each axis during calibration is subtracted from the raw read value. This makes 0 acually correspond to no rotation so there's less gyro drift. The rotation value is then multiplied by a scaler to convert the raw number to Degrees Per Second.
+
+```
+  rotationDPS_X = (rotationX - rotationOffsetX) * 1000.00 / 32766;   
   rotationDPS_Y = (rotationY - rotationOffsetY) * 1000.00 / 32766;
   rotationDPS_Z = (rotationZ - rotationOffsetZ) * 1000.00 / 32766;
+```
 
-  if (micros() < lastCalcedMPU6050) {  // try to handle micros' long overflow in a harmless way
-    lastCalcedMPU6050 = micros() - 10000;
-  }
-  // complementary filter combines gyro and accelerometer tilt data in a way that takes advantage of short term accuracy of the gyro and long term accuracy of the accelerometer
-  pitch = COMPLEMENTARY_FILTER_CONSTANT * ((pitch) + rotationDPS_X * (micros() - lastCalcedMPU6050) / 1000000.000)  // add rotation rate as measured by the gyro to current pitch - valid in short term
-          + (1 - COMPLEMENTARY_FILTER_CONSTANT) * (degrees(atan2(accelerationY, accelerationZ)) - pitchOffset);   // in the long term drift towards the angle of gravity measured by the accelerometer
-  if (robotEnabled) {//only adjust pitchOffset when the robot is enabled
-    pitchOffset = (pitch + pitchOffset) * (1 - PITCH_OFFSET_CHANGE) + pitchOffset * (PITCH_OFFSET_CHANGE);  // slowly move pitchOffset towards the current pitch value, the overall average pitch value should be close to the balance point
-  }
-  lastCalcedMPU6050 = micros();  // record time of last calculation so we know next time how much time has passed (how much time to integrate rotation rate for)
-}
+`  if (micros() < lastCalcedMPU6050) {`  `micros()` can "overflow" if the number of microseconds since the program started is more than the variable storing the value can handle. On a standard arduino it takes 1.5hrs. `lastCalcedMPU6050` records the `micros` value of the last time the sensor was read. If `micros() < lastCalcedMPU6050` micros must have overflowed, since it usually always increases.
 
-void zeroMPU6050() {  // find how much offset each gyro axis has to zero out drift. should be run on startup (when robot is still)
-  do {
+`    lastCalcedMPU6050 = micros() - 10000;`   If `micros` has overflowed, lastCalcedMPU6050 is set to 10000 microseconds (1/100th of a second) before the current reading of micros which is harmless compared to ending up with a huge negative number when calculating the interval between an overflowed micros and an about to overflow `lastCalcedMPU6050`.
+
+`  }`
+
+The following formula for calculating pitch combines gyro and accelerometer tilt data in a way that takes advantage of short term accuracy of the gyro and long term accuracy of the accelerometer, using a "complementary filter." In the short term, the pitch angle changes at the rate measured from the gyro, but in the long term the angle measured by the accelometer (by measuring the direction of gravity) has enough effect to cancel drift that would happen with just the gyro and keep the pitch angle calibrated.
+
+```
+  pitch = COMPLEMENTARY_FILTER_CONSTANT * ((pitch) + rotationDPS_X * (micros() - lastCalcedMPU6050) / 1000000.000)`  
+          + (1 - COMPLEMENTARY_FILTER_CONSTANT) * (degrees(atan2(accelerationY, accelerationZ)) - pitchOffset);   
+```
+The first part of the formula calculates how many degrees would have been turned in the amount of time since the last reading at the measured rate of rotation, and adds that to the current `pitch` variable; integrate the rotation rate over time to get rotation. The second part of the formula uses inverse tangent to calculate pitch from the direction of acceleration of gravity; `pitchOffset` is subtracted here to account for the mpu6050 not necessarily being perfectly aligned with what angle the robot balances at-the gyroscope only measures changes in angle, as it's not absolute, it doesn't need the offset. The first and second parts of the formula are added together after being scaled by weights that add to one. The gyroscope part has the largest effect on pitch over a single reading, but over time the accelerometer part adds up and makes a difference.
+ 
+The next section of code adjusts `pitchOffset` so that when `pitch == 0` the robot is balanced.
+
+`  if (robotEnabled) {`   `pitchOffset` adjustments should only be done when the robot is enabled, since when it's disabled it isn't balancing.
+
+`    pitchOffset = (pitch + pitchOffset) * (1 - PITCH_OFFSET_CHANGE) + pitchOffset * (PITCH_OFFSET_CHANGE);`   slowly move (adding two values weighted with scalers that add to one) pitchOffset towards the current pitch value, the overall average pitch value should be the balance point.
+
+`  }`
+
+This current method has issues and makes the robot not always move at the right speed since the robot is tipping when it should be balanced. 
+
+`  lastCalcedMPU6050 = micros();`   Record time (in microseconds) of last calculation so we know next time how much time has passed (how much time to integrate rotation rate for).
+
+`}`   end of `readMPU6050` function
+
+`void zeroMPU6050() {`   find how much offset each gyro axis has to zero out drift. should be run on startup (when robot is still)
+
+The first part of zeroing the sensor is making sure the robot is still so a gyro drift offset can be calculated accurately. The amount of jitter in the gyro readings is calculated, and while there is more movement than allowed by a theshold the looping code won't exit and will just wait for the robot to be held still.
+
+`  do { ` a `do...while()` command is like `if()` but even if the condition in `while()` is false, the code in do is run once.
+
+The following code uses the exact same method as earlier to read acceleration and rotation data from the MPU6050, except the rotation values are put into new variables that will be used to compare old and new rotation values to test for change. The following code gets a starting value for `lastrotation` so the following loop has something to compare to on its first iteration.
+
+```
     Wire.beginTransmission(0x68);
     Wire.write(0x3B);
     Wire.endTransmission(false);
     Wire.requestFrom(0x68, 14, true);
-    accelerationX = Wire.read() << 8 | Wire.read();  // same reading code as earlier
+    accelerationX = Wire.read() << 8 | Wire.read();
     accelerationY = Wire.read() << 8 | Wire.read();
     accelerationZ = Wire.read() << 8 | Wire.read();
     Wire.read(); Wire.read();  // throw away temperature
@@ -752,27 +779,36 @@ void zeroMPU6050() {  // find how much offset each gyro axis has to zero out dri
     rotationOffsetX = 0;
     rotationOffsetY = 0;
     rotationOffsetZ = 0;
+```
 
-    for (int i = 0; i < movementMeasurements; i++) {
+`    for (int i = 0; i < movementMeasurements; i++) {`   the following code runs the movement check `movementMeasurements` number of times. 
+```
       Wire.beginTransmission(0x68);
       Wire.write(0x3B);
       Wire.endTransmission(false);
       Wire.requestFrom(0x68, 14, true);
-      accelerationX = Wire.read() << 8 | Wire.read();  // same reading code as earlier
+      accelerationX = Wire.read() << 8 | Wire.read();
       accelerationY = Wire.read() << 8 | Wire.read();
       accelerationZ = Wire.read() << 8 | Wire.read();
       Wire.read(); Wire.read();  // throw away temperature
       rotationX = Wire.read() << 8 | Wire.read();
       rotationY = Wire.read() << 8 | Wire.read();
       rotationZ = Wire.read() << 8 | Wire.read();
+```
+The difference between the just read values and the last read values is summed and added into the `rotationOffset` variables.
+```
       rotationOffsetX += abs(rotationX - lastrotationX);
       rotationOffsetY += abs(rotationY - lastrotationY);
       rotationOffsetZ += abs(rotationZ - lastrotationZ);
+```
+and then the current values are saved in `lastrotation` for next loop
+```
       lastrotationX = rotationX;
       lastrotationY = rotationY;
       lastrotationZ = rotationZ;
-      digitalWrite(LED_BUILTIN, i % 2);
-      delay(15);
+```
+`      digitalWrite(LED_BUILTIN, i % 2);` flash the led while the loop keeps going so the user knows it is still starting up
+`      delay(15);`
     }
   } while (abs(rotationOffsetX) > movementThreshold * movementMeasurements || abs(rotationOffsetY) > movementThreshold * movementMeasurements || abs(rotationOffsetZ) > movementThreshold * movementMeasurements);
 
