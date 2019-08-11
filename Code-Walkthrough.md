@@ -1,13 +1,15 @@
 _Note To Editors: instead of adding massive comments in the code, put your overly detailed explanations here. If it is a more general reference, make a separate page and link to it (like the PID reference). Please try to keep this explanation up to date as changes are made in URSA's code._
 
-If this is your first introduction to Arduino (welcome!), or if you find a command in this code you don't know about, I recommend checking this great [Arduino reference page](https://www.arduino.cc/reference/en/). If the Arduino site doesn't answer your question, try googling.
-
 
 **Welcome to an explanation of the code running on the URSA robot!**
+
+If this is your first introduction to Arduino (welcome!), or if you find a command in this code you don't know about, I recommend checking this great [Arduino reference page](https://www.arduino.cc/reference/en/). If the Arduino site doesn't answer your question, try googling.
 
 The code for the robot is divided into 5 files, to contain related code and avoid a single very long file. There is (in the order the tabs are explained on this page) the `ursa` tab for all the main code, the `stepper` tab with code for running the stepper motors, the `mpu` tab for MPU6050 reading and orientation code, the `wifi` tab for the wifi code, and the `saverecall` tab with code for saving and recalling settings to memory.
 
 There are comments throughout the code (words after //) used to explain some of what's happening, and while some of this reference is just those same comments, some of this reference should be more in depth.
+
+It may be helpful to have the code open in the Arduino IDE next to this walkthrough so you can see it with the proper colors and without the constant interruption too.
 
 This code walkthough will start with the `ursa` tab because that's where the main structure of the code is.
 
