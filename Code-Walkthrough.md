@@ -318,13 +318,13 @@ The following code is the connection from the main loop to the wifi task.
    run the code in brackets if the variables that the wifi function writes into are free. In the (probably unlikely) case that the wifi task is in the middle of changing values, the code in brackets won't be run so there won't be a conflict.
 
 `      parseDataReceived();`
-   call a function (defined later in the ursa tab)
+   call a function (defined later in the ursa tab) that takes the array of bytes that was recieved over WiFi and splits it up and changes the variables the DriverStation was trying to change
 
-`      numBytesToSend = createDataToSend();`
+`      numBytesToSend = createDataToSend();`   call a function (defined later in the ursa tab) that takes the variables the robot wants to send and splits them up and puts them in an array of bytes so they're ready to get sent by the wifi code. This function also returns a number `numBytesToSend` that equals how many places in the array of values to send have been filled with data and should be sent. `numBytesToSend` gets used by the wifi code.
 
-`      receivedNewData = false;`
+`      receivedNewData = false;`   reset the new data flag boolean to false so this code won't run again until the wifi code sets the boolean true again.
 
-`      xSemaphoreGive(mutexReceive);`
+`      xSemaphoreGive(mutexReceive);`   give up the mutex, the code's done using the variables that might be in conflict
 
 `    }` close bracket of mutex checking if
 
@@ -332,7 +332,7 @@ The following code is the connection from the main loop to the wifi task.
 
 `  robotEnabled = enable;`   set `robotEnabled` (whether the robot should actually enable) equal to `enable` (variable from DS of whether it wants the robot to enable).
 
-The following section of code checks to see if the robot has fallen past its disable threshold and if so sets `robotEnabled` false and sets the variable `tipped` to whether the robot has tipped too far.
+The following section of code checks to see if the robot has fallen past its disable threshold and if so sets `robotEnabled` false and sets the variable `tipped` to whether the robot has tipped too far. Otherwise `tipped` is set false because the robot is upright.
 
 ```
   if (abs(pitch) > DISABLE_TIP) {
@@ -859,3 +859,171 @@ To get the average, the sum has to be divided by the number of reads that were t
 `}` the end of the zeroMPU6050 function and the end of the mpu tab.
 
 # `wifi` tab
+
+The wifi tab contains the code that lets the robot communicate with the driver station. It has code to set a wifi hotspot network, send and recieve messages from a connected client, and functions to make it easy to use multi-byte variables with the byte array wifi buffers.
+
+
+`void WiFiTaskFunction(void * pvParameters) {`   The `WiFiTaskFunction` is a function that is run in a separate task from the main code. The main loop is run on esp32 core #1. The wifi task gets run on core #0 to not interfere with the main loop which needs to run very fast. DuAl COrE pRosSEsOrs WOOT! Core #0 also runs some other sytem tasks relating to wifi, but doesn't seem to get overloaded.
+
+`  while (true) {`   this `while (true)` makes and infinite loop in which to run code that checks for new wifi data and reads it out then replies. Without the infinite loop, this function would only run once and then end, like `void setup.` We're basically making a second `void loop` that runs on the other processor. 
+
+`    int packetSize = Udp.parsePacket();`   `Udp.parsePacket()` is a function from the Udp wifi library that looks for whether there is a recieved packet that can be prepared for reading and returns the size of the packet of data.
+
+`    if (packetSize) {`   if there is data to read, run the following code.
+
+`      if (xSemaphoreTake(mutexReceive, 1) == pdTRUE) {`   You saw the other side of this code in the `ursa` tab. Because wifi data has to be sent between tasks, there is a risk of both accessing the same resource at one time and causing a conflict. This line prevents that. Before putting the recieved data in an array a mutex is used to make sure the variable isn't in use.
+
+`        receivedNewData = true;`   There's code in `void loop` that when this boolean is set true reads the array of wifi data and changes DS controlled variables. 
+
+`        lastMessageTimeMillis = millis();`   record the time the message was recieved so the robot can disable if it has been too long since a signal.
+
+`        Udp.read(packetBuffer, maxWifiRecvBufSize);`   This function reads the data packet recieved over wifi and puts it into the `packetBuffer` array.
+
+`        for (int i = 0; i < maxWifiRecvBufSize; i++) {`   go through the `packetBuffer` array which is made of chars (8 bits, signed so -128 to 127, what the wifi library uses) and convert to bytes 0-255.
+`          recvdData[i] = (byte)((int)(256 + packetBuffer[i]) % 256);`   nasty looking but this conversion works
+        `}`
+
+`        Udp.beginPacket();`   when a signal is recieved, send a response. the `beginPacket` command from the UDP library is necessary before giving data to send.
+
+`        for (byte i = 0; i < numBytesToSend; i++) {`   loop through the array for however many bytes need to be sent
+`          Udp.write(dataToSend[i]);`   using `Udp.write` adds data to what will get sent over wifi
+`        }`
+
+`        Udp.endPacket();` this command sends the data over wifi
+
+`        xSemaphoreGive(mutexReceive);`   release control over wifi variables
+`      }`
+`    }`
+`  }`
+`}`   end of `WiFiTaskFunction`
+
+`void setupWifi() {`   This function gets called by `void setup` and sets up the wifi access point (hotspot network), starts the communication library, and starts the wifi task.
+
+`  WiFi.softAPConfig(IPAddress(10, 25, 21, 1), IPAddress(10, 25, 21, 1), IPAddress(255, 255, 255, 0));`   Configure the esp32 to have an IP address of 10.25.21.1
+
+`  WiFi.softAP(robotSSID, robotPass, 4, 0, 1);`   start wifi network, with the name and password set up early in `void setup`, on channel 4, not hiding, and only allowing one client/DS
+
+`  Udp.begin(2521);`  start UDP server on port 2521
+
+`  xTaskCreatePinnedToCore(`   create task to run WiFi task that will run on core #0
+
+`    WiFiTaskFunction,`    Function to implement the task (see above for definition of this function)
+
+`    "WiFiTask",`   Name of the task 
+
+`    15000,`        Stack size in words 
+
+`    NULL,`         Task input parameter
+
+`    0,`            Priority of the task. I know 0 is a very low priority. When I raised the priority I got watchdog errors, when I took the suggestion of adding a `vTaskDelay` into the `WiFiTaskFunction it worked better, but I would be driving the robot and every 10-40 seconds the robot would fall over because the code crashed. I changed back to a priority of 0 and everything works well now so please just leave it alone.
+
+`    NULL,`         Task handle.
+
+`    0`             Core on which task should run
+
+`  );`
+
+`}`   end of wifi setup function
+
+Next are the functions for reading and writing various kinds of variables into an array of bytes. These functions are used in `createDataToSend()` and `parseDataRecieved()` to easily send and recieve variables.
+
+The following function reads the value stored in the array `recvdData` at the position `pos` converts to a boolean and returns it from the function.
+
+`boolean readBoolFromBuffer(byte &pos) {`   declare the function `readBoolFromBuffer` as returning a `boolean` variable and taking the input of a byte. The input byte is used to keep track of what position in the array the reading is up to. Pointers are used here so that the function gets the memory location of the input variable, not just the value so that the variable can be changed by the function. 
+
+`  byte msg = recvdData[pos];` read the byte at the location `pos` and store it in a new variable
+
+`  pos++;`   You read a byte so increment the `pos` variable so when the position counter is passed into the next read function it reads the next value not just the first array value over and over.
+
+`  return (msg == 1);`   if the read value is `1`, return a boolean of `true`, otherwise (if it was set to `0`) return `false`. A function returning a variable, kind of makes itself equal to that variable. Like in math f(x) could equal a number.
+
+`}`   end of read boolean function
+
+
+
+The following function reads the value stored in the array `recvdData` at the position `pos` and returns the byte from the function.
+
+`byte readByteFromBuffer(byte &pos) {`   declare a function `readByteFromBuffer` as returning a `byte` variable and taking the input of a byte. Again a pointer is used for the counter variable.
+
+`  byte msg = recvdData[pos];`   read a byte out of the byte array at position `pos`
+
+`  pos++;   You read a byte so increment the `pos` variable so when the position counter is passed into the next read function it reads the next value not just the first array value over and over.
+
+`  return msg;` have this function return the byte it read from the array
+`}`
+
+
+The following function reads 4 values stored in the array `recvdData` starting at the position `pos` and assembles and returns an `int` type value from the function.
+
+`int readIntFromBuffer(byte &pos) {`   declare a function `readIntFromBuffer` as returning an `int` variable. Again using a pointer for counter value.
+
+This function has some added complexity. An `int` type variable on an esp32 is made of 4 bytes. A `union` lets us translate between two variable types (equal size, but one's four bytes in an array, and one's a four byte int). Here's a great [reference for unions](https:// www.mcgurrin.info/robots/127/).
+```
+  union {
+    byte b[4];
+    int v;
+  } d;
+```   `d` is the union, `d.b` acceses the byte array, `d.v` acceses the `int`
+
+`  for (int i = 0; i < 4; i++) {`   loop through the 4 bytes, read 4 bytes from the array and fill the 4 byte union array
+`    d.b[i] = recvdData[pos];`   read the byte at the current position in pos and put it into the union's byte array.
+`    pos++;`   step the counter forward to get the next position in the array next time.
+`  }`
+
+`  return d.v;`   return the int form of union d
+`}`
+
+
+
+
+float readFloatFromBuffer(byte &pos) {  // return float from 4 bytes starting at pos position in recvdData
+  union {  // this lets us translate between two variable types (equal size, but one's 4 bytes in an array, and one's a 4 byte float) Reference for unions: https:// www.mcgurrin.info/robots/127/
+    byte b[4];
+    float v;
+  } d;  // d is the union, d.b acceses the byte array, d.v acceses the float
+
+  for (int i = 0; i < 4; i++) {
+    d.b[i] = recvdData[pos];
+    pos++;
+  }
+
+  return d.v;
+}
+
+void addBoolToBuffer(boolean msg, byte &pos) {  // add a boolean to the tosendData array
+  dataToSend[pos] = msg;
+  pos++;
+}
+
+void addByteToBuffer(byte msg, byte &pos) {  // add a byte to the tosendData array
+  dataToSend[pos] = msg;
+  pos++;
+}
+
+void addIntToBuffer(int msg, byte &pos) {  // add an int to the tosendData array (four bytes)
+  union {
+    byte b[4];
+    int v;
+  } d;  // d is the union, d.b acceses the byte array, d.v acceses the int
+
+  d.v = msg;  // put the value into the union as an int
+
+  for (int i = 0; i < 4; i++) {
+    dataToSend[pos] = d.b[i];
+    pos++;
+  }
+}
+
+void addFloatToBuffer(float msg, byte &pos) {  // add a float to the tosendData array (four bytes)
+  union {  // this lets us translate between two variables (equal size, but one's 4 bytes in an array, and one's a 4 byte float Reference for unions: https:// www.mcgurrin.info/robots/127/
+    byte b[4];
+    float v;
+  } d;  // d is the union, d.b acceses the byte array, d.v acceses the float
+
+  d.v = msg;
+
+  for (int i = 0; i < 4; i++) {
+    dataToSend[pos] = d.b[i];
+    pos++;
+  }
+}
