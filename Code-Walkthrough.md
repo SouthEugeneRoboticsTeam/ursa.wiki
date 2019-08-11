@@ -781,13 +781,13 @@ The following code uses the exact same method as earlier to read acceleration an
     rotationOffsetZ = 0;
 ```
 
-`    for (int i = 0; i < movementMeasurements; i++) {`   the following code runs the movement check `movementMeasurements` number of times. 
+`    for (int i = 0; i < movementMeasurements; i++) {`   the following code sums the change in rotation speed `movementMeasurements` number of times before checking to see if it's over the threshold.
 ```
       Wire.beginTransmission(0x68);
       Wire.write(0x3B);
       Wire.endTransmission(false);
       Wire.requestFrom(0x68, 14, true);
-      accelerationX = Wire.read() << 8 | Wire.read();
+      accelerationX = Wire.read() << 8 | Wire.read();  // acceleration reads aren't used at the moment
       accelerationY = Wire.read() << 8 | Wire.read();
       accelerationZ = Wire.read() << 8 | Wire.read();
       Wire.read(); Wire.read();  // throw away temperature
@@ -807,15 +807,25 @@ and then the current values are saved in `lastrotation` for next loop
       lastrotationY = rotationY;
       lastrotationZ = rotationZ;
 ```
-`      digitalWrite(LED_BUILTIN, i % 2);` flash the led while the loop keeps going so the user knows it is still starting up
-`      delay(15);`
-    }
-  } while (abs(rotationOffsetX) > movementThreshold * movementMeasurements || abs(rotationOffsetY) > movementThreshold * movementMeasurements || abs(rotationOffsetZ) > movementThreshold * movementMeasurements);
+`      digitalWrite(LED_BUILTIN, i % 2);` flash the led while the loop keeps going so the user knows it is still starting up. i % 2 alternates between 0 and 1 each interation of the for loop
 
+`      delay(15);` A small delay separates the readings in time a bit so there's time for the sensor to update.
+
+`    }`  end of for loop
+
+`  } while (abs(rotationOffsetX) > movementThreshold * movementMeasurements || abs(rotationOffsetY) > movementThreshold * movementMeasurements || abs(rotationOffsetZ) > movementThreshold * movementMeasurements);`   
+
+while any of the three `rotationOffset` sums are higher than `movementThreshold * movementMeasurements` (more movement than `movementThreshold` on average per measurement), the code in `do` is repeated. 
+
+Now the measurement of the actual rotationOffset values can be done since the robot is known to be still. The variables need to be reset to 0 before the average of many readings is taken.
+```
   rotationOffsetX = 0;
   rotationOffsetY = 0;
   rotationOffsetZ = 0;
-  digitalWrite(LED_BUILTIN, LOW);
+```
+
+`  digitalWrite(LED_BUILTIN, LOW);` Set the light off for the final zeroing stage. 
+
   for (int i = 0; i < 50; i++) {  // run the following code 50 times so we can get many measurements to average into an offset value
     Wire.beginTransmission(0x68);
     Wire.write(0x3B);
