@@ -502,7 +502,7 @@ This function gets called by the wifi code, and is where functions for adding va
 `  byte counter = 0;`
 This counter variable is used to keep track of what element of the array to be sent over wifi should be the starting point for adding the next variable.
 
-To have a variable sent, use the function corresponding to the variable type and pass the variable and the counter in. `addBoolToBuffer` sends a boolean, `addByteToBuffer` sends a byte, `addIntToBuffer` sends an int, and `addFloatToBuffer` sends a float. See the wifi tab for the declarations of these functions. See the[variable types page](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/Variable-Types) for information on different variable types.
+To have a variable sent, use the function corresponding to the variable type and pass the variable and the counter in. `addBoolToBuffer` sends a boolean, `addByteToBuffer` sends a byte, `addIntToBuffer` sends an int, and `addFloatToBuffer` sends a float. See the wifi tab for the declarations of these functions. See the [variable types page](https://github.com/SouthEugeneRoboticsTeam/ursa/wiki/Variable-Types) for information on different variable types.
 
 ```
   addBoolToBuffer(robotEnabled, counter);
