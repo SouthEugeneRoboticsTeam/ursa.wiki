@@ -1005,19 +1005,25 @@ Step through 4 times reading bytes and filling the union's array
 
 `}`
 
+
 `void addBoolToBuffer(boolean msg, byte &pos) {`   add a boolean to the `tosendData` array, it takes in a boolean value to add, and a pointer to a variable to count position in the array
 
 `  dataToSend[pos] = msg;`   setting an element of a byte array equal to a boolean apperently works fine. true==1
 
 `  pos++;`   increment the counter variable
+
 `}`
 
-`void addByteToBuffer(byte msg, byte &pos) {`   add a byte to the tosendData array
-`  dataToSend[pos] = msg;`
+
+`void addByteToBuffer(byte msg, byte &pos) {`   add a passed in byte to the `tosendData` array at the position of `pos`
+
+`  dataToSend[pos] = msg;`   
+
 `  pos++;`
+
 `}`
 
-void addIntToBuffer(int msg, byte &pos) {  // add an int to the tosendData array (four bytes)
+void addIntToBuffer(int msg, byte &pos) {   add an int to the tosendData array (four bytes)
   union {
     byte b[4];
     int v;
