@@ -961,7 +961,7 @@ The following function reads 4 values stored in the array `recvdData` starting a
 
 `int readIntFromBuffer(byte &pos) {`   declare a function `readIntFromBuffer` as returning an `int` variable. Again using a pointer for counter value.
 
-This function has some added complexity. An `int` type variable on an esp32 is made of 4 bytes. A `union` lets us translate between two variable types (equal size, but one's four bytes in an array, and one's a four byte int). Here's a great [reference for unions](https:// www.mcgurrin.info/robots/127/).
+This function has some added complexity. An `int` type variable on an esp32 is made of 4 bytes. A `union` lets us translate between two variable types (equal size, but one's four bytes in an array, and one's a four byte int). Here's a great [reference for unions](https://www.mcgurrin.info/robots/127/).
 ```
   union {
     byte b[4];
@@ -1009,7 +1009,7 @@ Step through 4 times reading bytes and filling the union's array
 
 `void addBoolToBuffer(boolean msg, byte &pos) {`   add a boolean to the `dataToSend` array, it takes in a boolean value to add, and a pointer to a variable to count position in the array
 
-`  dataToSend[pos] = msg;`   setting an element of a byte array equal to a boolean apperently works fine. true==1
+`  dataToSend[pos] = msg;`   setting an element of a byte array equal to a boolean apperently works fine. `true==1`
 
 `  pos++;`   increment the counter variable
 
@@ -1127,7 +1127,7 @@ byte EEPROMreadByte(byte &pos) {
   return msg;
 }
 ```
-[reference for unions](https:// www.mcgurrin.info/robots/127/)
+[reference for unions](https://www.mcgurrin.info/robots/127/)
 ```
 int EEPROMreadInt(byte &pos) {
   union {
