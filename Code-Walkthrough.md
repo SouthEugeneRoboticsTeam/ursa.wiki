@@ -987,11 +987,12 @@ The following function reads 4 values stored in the array `recvdData` starting a
 
 float readFloatFromBuffer(byte &pos) {   declare a function `readFloatFromBuffer` as returning a `float` variable.
 `  union {`   translate between two variable types (equal size, but one's 4 bytes in an array, and one's a 4 byte float) 
-
-`    byte b[4];`
-`    float v;`
-`  } d;`
-   d is the union, d.b acceses the byte array, d.v acceses the float
+```
+    byte b[4];
+    float v;
+  } d;
+```
+   `d` is the union, `d.b` acceses the byte array, `d.v` acceses the float
 
 Step through 4 times reading bytes and filling the union's array
 ```
@@ -1001,12 +1002,12 @@ Step through 4 times reading bytes and filling the union's array
   }
 ```
 
-`  return d.v;` return the float form of union d
+`  return d.v;` return the float form of union `d`
 
 `}`
 
 
-`void addBoolToBuffer(boolean msg, byte &pos) {`   add a boolean to the `tosendData` array, it takes in a boolean value to add, and a pointer to a variable to count position in the array
+`void addBoolToBuffer(boolean msg, byte &pos) {`   add a boolean to the `dataToSend` array, it takes in a boolean value to add, and a pointer to a variable to count position in the array
 
 `  dataToSend[pos] = msg;`   setting an element of a byte array equal to a boolean apperently works fine. true==1
 
@@ -1015,7 +1016,7 @@ Step through 4 times reading bytes and filling the union's array
 `}`
 
 
-`void addByteToBuffer(byte msg, byte &pos) {`   add a passed in byte to the `tosendData` array at the position of `pos`
+`void addByteToBuffer(byte msg, byte &pos) {`   add a passed in byte to the `dataToSend` array at the position of `pos`
 
 `  dataToSend[pos] = msg;`   
 
@@ -1023,30 +1024,184 @@ Step through 4 times reading bytes and filling the union's array
 
 `}`
 
-void addIntToBuffer(int msg, byte &pos) {   add an int to the tosendData array (four bytes)
-  union {
-    byte b[4];
-    int v;
-  } d;  // d is the union, d.b acceses the byte array, d.v acceses the int
+`void addIntToBuffer(int msg, byte &pos) {`   add an int to the `dataToSend` array (four bytes)
 
-  d.v = msg;  // put the value into the union as an int
+`  union {`   using a union to translate between 4 bytes and an int
 
+    `byte b[4];`
+
+    `int v;`
+
+  `} d;`   `d` is the union, `d.b` acceses the byte array, `d.v` acceses the int
+
+  `d.v = msg;`  // put the value into the union as an int
+
+```
   for (int i = 0; i < 4; i++) {
     dataToSend[pos] = d.b[i];
     pos++;
   }
-}
+```   read 4 bytes out of the union and put them in the `dataToSend` array, increasing the counter once each byte
 
-void addFloatToBuffer(float msg, byte &pos) {  // add a float to the tosendData array (four bytes)
-  union {  // this lets us translate between two variables (equal size, but one's 4 bytes in an array, and one's a 4 byte float Reference for unions: https:// www.mcgurrin.info/robots/127/
+`}`
+
+`void addFloatToBuffer(float msg, byte &pos) {`   add a float to the `dataToSend` array (four bytes)
+
+`  union {`   this lets us translate between two variables (equal size, but one's 4 bytes in an array, and one's a 4 
+`byte float`
+
+    `byte b[4];`
+
+    `float v;`
+
+  `} d;`   d is the union, d.b acceses the byte array, d.v accesses the float
+
+  `d.v = msg;`
+```
+  for (int i = 0; i < 4; i++) {
+    dataToSend[pos] = d.b[i];
+    pos++;
+  }
+```   
+read the 4 bytes out of the union and put them in `dataToSend` 
+
+`}` This is the end of the `wifi` tab
+
+
+# `saverecall` tab
+
+The saverecall tab contains the code for saving and reading settings to EEPROM.
+
+`void recallSettings() {`   This function should be called when settings should be read out of EEPROM.
+
+  `byte counter = 0;`   set counter to zero, like in the wifi tab, there is a counter to keep track of where to read from the array next, the read functions increase the counter.
+
+Use EEPROMread functions (see later in this tab) to read settings and update variables
+```
+  kP_angle = EEPROMreadFloat(counter);
+  kI_angle = EEPROMreadFloat(counter);
+  kD_angle = EEPROMreadFloat(counter);
+  kP_speed = EEPROMreadFloat(counter);
+  kI_speed = EEPROMreadFloat(counter);
+  kD_speed = EEPROMreadFloat(counter);
+  pitchOffset = EEPROMreadFloat(counter);
+```
+`}`
+
+`void saveSettings() {`   This funciton writes settings into memory that lasts when the robot is turned off.
+
+  `byte counter = 0;`   set counter variable to zero, each function increases the counter by how many bytes it reads so each read moves through the array
+
+Use EEPROMwrite functions (defined later in this tab) to easily add save variables to EEPROM(Flash) memory. 
+```
+  EEPROMwriteFloat(kP_angle, counter);
+  EEPROMwriteFloat(kI_angle, counter);
+  EEPROMwriteFloat(kD_angle, counter);
+  EEPROMwriteFloat(kP_speed, counter);
+  EEPROMwriteFloat(kI_speed, counter);
+  EEPROMwriteFloat(kD_speed, counter);
+  EEPROMwriteFloat(pitchOffset, counter);
+```
+
+  `EEPROM.commit();`   this EEPROM library function writes to flash memory so the settings stay even when the robot is turned off. Writing to flash memory should only happen when new settings have to be saved.
+
+`}`
+
+The following functions read and write variables to memory. They are very similar to the wifi read and write functions since both the wifi buffer arrays and EEPROM memory are arrays of bytes. See the `wifi` tab for explanations of how the variables are split into bytes and reconstructed from bytes.
+
+`EEPROM.read(pos)` returns the byte stored at position `pos`
+
+```
+boolean EEPROMreadBoolean(byte &pos) {
+  byte msg = byte(EEPROM.read(pos));
+  pos++;
+  return (msg == 1);
+}
+```
+Just like with wifi, a pointer is used so the function can increase the counter variable that gets passed into the next read function so the position moves through the array.
+```
+byte EEPROMreadByte(byte &pos) {
+  byte msg = byte(EEPROM.read(pos));
+  pos++;
+  return msg;
+}
+```
+[reference for unions](https:// www.mcgurrin.info/robots/127/)
+```
+int EEPROMreadInt(byte &pos) {
+  union {
+    byte b[4];
+    int v;
+  } d;
+
+  for (int i = 0; i < 4; i++) {
+    d.b[i] = byte(EEPROM.read(pos));
+    pos++;
+  }
+
+  return d.v;
+}
+```
+```
+float EEPROMreadFloat(byte &pos) {
+  union {
     byte b[4];
     float v;
-  } d;  // d is the union, d.b acceses the byte array, d.v accesses the float
+  } d;
+
+  for (int i = 0; i < 4; i++) {
+    d.b[i] = byte(EEPROM.read(pos));
+    pos++;
+  }
+
+  return d.v;
+}
+```
+
+`EEPROM.write(pos,msg);` puts byte `msg` in memory at positon `pos`
+
+```
+void EEPROMwriteBool(boolean msg, byte &pos) {
+  EEPROM.write(pos, msg);
+  pos++;
+}
+```
+```
+void EEPROMwriteByte(byte msg, byte &pos) {
+  EEPROM.write(pos, msg);
+  pos++;
+}
+```
+```
+void EEPROMwriteInt(int msg, byte &pos) {
+  union {
+    byte b[4];
+    int v;
+  } d;
 
   d.v = msg;
 
   for (int i = 0; i < 4; i++) {
-    dataToSend[pos] = d.b[i];
+    EEPROM.write(pos, d.b[i]);
     pos++;
   }
 }
+```
+```
+void EEPROMwriteFloat(float msg, byte &pos) {
+  union {
+    byte b[4];
+    float v;
+  } d;
+
+  d.v = msg;
+
+  for (int i = 0; i < 4; i++) {
+    EEPROM.write(pos, d.b[i]);
+    pos++;
+  }
+}
+```
+This is the end of the `saverecall` tab.
+
+## This is the end of the code walkthrough. You made it through all of URSA's code!
