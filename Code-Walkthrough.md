@@ -1002,17 +1002,20 @@ Step through 4 times reading bytes and filling the union's array
 ```
 
 `  return d.v;` return the float form of union d
-}
 
-void addBoolToBuffer(boolean msg, byte &pos) {  // add a boolean to the tosendData array
-  dataToSend[pos] = msg;
-  pos++;
-}
+`}`
 
-void addByteToBuffer(byte msg, byte &pos) {  // add a byte to the tosendData array
-  dataToSend[pos] = msg;
-  pos++;
-}
+`void addBoolToBuffer(boolean msg, byte &pos) {`   add a boolean to the `tosendData` array, it takes in a boolean value to add, and a pointer to a variable to count position in the array
+
+`  dataToSend[pos] = msg;`   setting an element of a byte array equal to a boolean apperently works fine. true==1
+
+`  pos++;`   increment the counter variable
+`}`
+
+`void addByteToBuffer(byte msg, byte &pos) {`   add a byte to the tosendData array
+`  dataToSend[pos] = msg;`
+`  pos++;`
+`}`
 
 void addIntToBuffer(int msg, byte &pos) {  // add an int to the tosendData array (four bytes)
   union {
@@ -1032,7 +1035,7 @@ void addFloatToBuffer(float msg, byte &pos) {  // add a float to the tosendData 
   union {  // this lets us translate between two variables (equal size, but one's 4 bytes in an array, and one's a 4 byte float Reference for unions: https:// www.mcgurrin.info/robots/127/
     byte b[4];
     float v;
-  } d;  // d is the union, d.b acceses the byte array, d.v acceses the float
+  } d;  // d is the union, d.b acceses the byte array, d.v accesses the float
 
   d.v = msg;
 
