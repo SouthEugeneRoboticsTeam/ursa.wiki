@@ -1041,7 +1041,8 @@ Step through 4 times reading bytes and filling the union's array
     dataToSend[pos] = d.b[i];
     pos++;
   }
-```   read 4 bytes out of the union and put them in the `dataToSend` array, increasing the counter once each byte
+```   
+read 4 bytes out of the union and put them in the `dataToSend` array, increasing the counter once each byte
 
 `}`
 
