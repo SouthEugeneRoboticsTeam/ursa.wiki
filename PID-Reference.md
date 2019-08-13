@@ -14,7 +14,7 @@ Using some I term may be helpful for the speed loop to counter the robot not sti
 
 Using some D term for the angle loop may help minimize oscillations, but a small amount can quickly bring in a lot of jitter, so use sparingly.
 
-The following values worked for a version of URSA, they're not perfect but could be used as a starting point:
+The following values worked for a version of URSA, they're not perfect but could be used as a starting point (and to see the scale of the numbers:
 ```
 PA=0.09074
 IA=0.0
