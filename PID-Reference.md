@@ -14,7 +14,15 @@ Using some I term may be helpful for the speed loop to counter the robot not sti
 
 Using some D term for the angle loop may help minimize oscillations, but a small amount can quickly bring in a lot of jitter, so use sparingly.
 
-
+The following values worked for a version of URSA, they're not perfect but could be used as a starting point:
+```
+PA=0.09074
+IA=0.0
+DA=0.00648
+PS=0.01852
+IS=0.00046
+DS=0.0
+```
 
 For one PID loop (PIDA for angle), the input is pitch angle calculated from a gyro board, the output is what acceleration to change the speed of turning the motors at, and the setpoint is the angle that the robot should try to get to. Acceleration changes angle, maintaining a tip angle requires acceleration.
 
