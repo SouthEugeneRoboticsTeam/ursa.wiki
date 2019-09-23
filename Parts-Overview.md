@@ -43,3 +43,7 @@ Quality hubs are needed to connect the wheels to the shaft of the stepper motor.
 [6-32 x 3/8" screws for attaching wheels to hub, 4 needed for each wheel](https://www.mcmaster.com/90604a146)
 
 ***
+### Battery case
+The weight of the 8 AA batteries should be distributed equally over the wheels, either in the center of the bot, or split equally in front of and behind the wheels. If two cases of 4 batteries each are used, they should be wired in series.
+
+[battery case for 4 AAs, $5.99 for a pack of 2](https://www.amazon.com/Ogrmar-Switch-Battery-Holder-Leads/dp/B075G8XZLM/ref=pd_cp_23_1/147-7335582-8553259?_encoding=UTF8&pd_rd_i=B075G8XZLM&pd_rd_r=fbca4519-e48e-4494-9e3b-2aa227a8b66a&pd_rd_w=OKlnQ&pd_rd_wg=50spX&pf_rd_p=ef4dc990-a9ca-4945-ae0b-f8d549198ed6&pf_rd_r=RYKBXSY6ND6NPM4WAK7W&psc=1&refRID=RYKBXSY6ND6NPM4WAK7W)
