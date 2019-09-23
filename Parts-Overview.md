@@ -1,5 +1,5 @@
 ### ESP32
-The brains of our system is an ESP32 microcontroller development board w/ 2.4 GHz Dual Core, WiFi and Bluetooth.
+The brains of our system is an ESP32 microcontroller development board which has a dual core processor and integrated WiFi and Bluetooth.
 
 [Amazon link for a set of 2 for $7.99, although only 1 is needed](https://www.amazon.com/gp/product/B07PP1R8YK/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1)
 
@@ -19,7 +19,7 @@ URSA uses a second kind of driver chip. It handles what signals to send to the m
 
 [amazon link to 5 for $9.99](https://www.amazon.com/ELEGOO-Stepstick-Stepper-Printer-Robotics/dp/B01GJJGRF2/)
 
-Voltage spikes in the power can lead to motors that stall, and even damage to the driver boards. These spikes can be minimized by adding a capacitor of 100microF or larger.
+Voltage spikes in the power can lead to motors stalling, and even damage to the driver boards. These spikes can be minimized by adding a capacitor of 100microF or larger.
 
 [100uF capacitor](https://www.amazon.com/Adafruit-100uF-16V-Electrolytic-Capacitors/dp/B00XW2LH7I/ref=sr_1_3?keywords=capacitor+100uF+16v&qid=1569267522&s=gateway&sr=8-3), $6.24 for 10, but only 1 needed.
 
@@ -55,7 +55,7 @@ Power for the circuit comes from 8 rechargeable NiMH AA batteries. The weight of
 
 *** 
 ### Plugs
-It's handy to be able to unplug the battery cases to load/unload batteries. In addition, a plug makes it convenient to disconnect the UBEC from the ESP32 while using the USB to upload the code (the +5V pin on the ESP32 can back-power the circuit and draw too much power -- always disconnect the UBEC from the ESP32 before plugging in the USB).
+It's handy to be able to unplug the battery cases to load/unload batteries. In addition, a plug makes it convenient to disconnect the UBEC from the ESP32 while using the USB to upload the code (the +5V pin on the ESP32 can back-power the circuit and draw too much power from your computer -- always disconnect the UBEC from the ESP32 before plugging in the USB).
 
 [small plugs, $5.49 for a set of 10](https://www.amazon.com/yueton-Pairs-Pins-Female-Connector/dp/B013L9N7KQ/ref=sr_1_3?keywords=2-pin+JST+SM+Plug+%2B+Receptacle+Cable+Set&qid=1569270943&s=gateway&sr=8-3), to disconnect the battery packs (2 needed) and to disconnect the UBEC from the ESP32 (1 needed)
 
