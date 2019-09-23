@@ -5,11 +5,10 @@ The brains of our system is an ESP32 microcontroller development board w/ 2.4 GH
 
 ***
 ### Stepper motors
-Stepper motors are great options for a self balancing robot because they can have high torque and precision without a gearbox, and move in precisely controllable steps so no encoders are necessary for exact movements. 
+Stepper motors are great options for a self balancing robot because they can have high torque and precision without a gearbox, and move in precisely controllable steps so no encoders are necessary for exact movements. [Here's a good general reference about stepper motors.](https://learn.adafruit.com/all-about-stepper-motors/types-of-steppers) We use Nema17 motors with torques around 65 oz-in (0.46 NM).
 
-[One reference about stepper motors](https://learn.adafruit.com/all-about-stepper-motors/types-of-steppers)
 
-[amazon link to 10 for $76](https://www.amazon.com/Stepper-Motor-Bipolar-Torque-Printer/dp/B07FVFQXXB)
+[Nema17 stepper motor, $11.82 each](https://www.amazon.com/gp/product/B07P7M93Z1/ref=ppx_yo_dt_b_asin_title_o08_s00?ie=UTF8&psc=1), or [a good price of 10 for $76](https://www.amazon.com/Stepper-Motor-Bipolar-Torque-Printer/dp/B07FVFQXXB), if you want to buy in bulk.
 
 [M3 x 8mm screws for attaching motors, 4 needed for each motor](https://www.mcmaster.com/91440a113)
 
