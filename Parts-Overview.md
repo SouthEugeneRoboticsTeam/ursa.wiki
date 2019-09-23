@@ -67,9 +67,10 @@ It's handy to be able to unplug the battery cases to load/unload batteries. In a
 
 ***
 ### Jumper wires
-F/F jumper wires make it convenient to connect the various pins on the circuit boards.
+F/F jumper wires make it convenient to connect the various pins on the circuit boards, and can be soldered to the resistors, capacitor, etc., after a connector is cut off on one end.
 
 [10cm F/F jumpers ($9.99 for 100)](https://www.amazon.com/gp/product/B07GJLTHH5/ref=ppx_yo_dt_b_asin_title_o05_s00?ie=UTF8&psc=1) and [15cm F/F jumpers ($9.99 for 100)](https://www.amazon.com/gp/product/B07GJG25DJ/ref=ppx_yo_dt_b_asin_title_o05_s00?ie=UTF8&psc=1), more than enough.
+
 ***
 ### 3D printed shell
 To hold everything together, a 3D printed shell is needed. Files will be posted soon.
