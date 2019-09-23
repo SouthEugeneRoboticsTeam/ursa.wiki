@@ -11,6 +11,8 @@ Stepper motors are great options for a self balancing robot because they can hav
 
 [amazon link to 10 for $76](https://www.amazon.com/Stepper-Motor-Bipolar-Torque-Printer/dp/B07FVFQXXB)
 
+[M3 x 8mm screws for attaching motors, 4 needed for each motor](https://www.amazon.com/iFlight-M3-Titanium-Socket-Button/dp/B073TS1Z96/ref=sr_1_1?keywords=m3+8mm+screws&qid=1569264107&s=electronics&sr=1-1)
+
 ***
 ### Stepper drivers
 A microcontroller can't supply enough current to run a stepper directly from its digital pins. Some kind of driver chip is necessary. A chip with just two H-bridge motor drivers can be used to run a stepper motor if the microcontroller sends the right signals to make the motor step and the motor driver just amplifies the power.
