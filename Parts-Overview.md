@@ -66,6 +66,11 @@ It's handy to be able to unplug the battery cases to load/unload batteries. In a
 [small plugs, $5.49 for a set of 10](https://www.amazon.com/yueton-Pairs-Pins-Female-Connector/dp/B013L9N7KQ/ref=sr_1_3?keywords=2-pin+JST+SM+Plug+%2B+Receptacle+Cable+Set&qid=1569270943&s=gateway&sr=8-3), to disconnect the battery packs (2 needed) and to disconnect the UBEC from the ESP32 (1 needed)
 
 ***
+### Jumper wires
+F/F jumper wires make it convenient to connect the various pins on the circuit boards.
+
+[10cm F/F jumpers ($9.99 for 100)](https://www.amazon.com/gp/product/B07GJLTHH5/ref=ppx_yo_dt_b_asin_title_o05_s00?ie=UTF8&psc=1) and [15cm F/F jumpers ($9.99 for 100)](https://www.amazon.com/gp/product/B07GJG25DJ/ref=ppx_yo_dt_b_asin_title_o05_s00?ie=UTF8&psc=1), more than enough.
+***
 ### 3D printed shell
 To hold everything together, a 3D printed shell is needed. Files will be posted soon.
 
