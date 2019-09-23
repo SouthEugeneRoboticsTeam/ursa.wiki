@@ -25,3 +25,7 @@ Although the ESP32 can operate with an input voltage greater than 5v, we have fo
 [amazon link $8.99](https://www.amazon.com/gp/product/B00VI0L94C/ref=ppx_yo_dt_b_asin_title_o02_s01?ie=UTF8&psc=1)
 
 ***
+### Hubs and wheels
+Here's a nice [hub] (https://www.servocity.com/770-set-screw-hubs) for connecting the stepper motor to a [wheel]
+
+***
