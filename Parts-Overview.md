@@ -38,4 +38,6 @@ Quality hubs are needed to connect the wheels to the shaft of the stepper motor.
 
 [wheels at $5.99 for a pack of 2](https://www.servocity.com/4-00-precision-disk-wheels)
 
+[screws for attaching wheels to hub, 4 needed for each wheel]
+
 ***
