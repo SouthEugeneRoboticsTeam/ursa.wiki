@@ -57,3 +57,13 @@ Power for the circuit comes from 8 rechargeable NiMH AA batteries. The weight of
 [8 AA NiMH batteries and charger for $24.99](https://www.amazon.com/EBL-2800mAh-Rechargeable-Batteries-Battery/dp/B00M2RA8XS/ref=sr_1_9?keywords=8+battery+aa+charger&qid=1569265425&s=gateway&sr=8-9)
 
 ***
+### 3D printed shell
+To hold everything together, a 3D printed shell is needed. Files will be posted soon.
+
+***
+### Styrofoam head
+We topped off our bot with a styrofoam head -- amusing, yet creepy!
+
+[styrofoam head, $7.99](https://www.michaels.com/floracraft-male-foam-head/10477859.html)
+
+***
