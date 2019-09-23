@@ -11,7 +11,7 @@ Stepper motors are great options for a self balancing robot because they can hav
 
 [amazon link to 10 for $76](https://www.amazon.com/Stepper-Motor-Bipolar-Torque-Printer/dp/B07FVFQXXB)
 
-[M3 x 8mm screws for attaching motors, 4 needed for each motor](https://www.amazon.com/iFlight-M3-Titanium-Socket-Button/dp/B073TS1Z96/ref=sr_1_1?keywords=m3+8mm+screws&qid=1569264107&s=electronics&sr=1-1)
+[M3 x 8mm screws for attaching motors, 4 needed for each motor](https://www.mcmaster.com/91440a113)
 
 ***
 ### Stepper drivers
@@ -40,6 +40,6 @@ Quality hubs are needed to connect the wheels to the shaft of the stepper motor.
 
 [wheels at $5.99 for a pack of 2](https://www.servocity.com/4-00-precision-disk-wheels)
 
-[screws for attaching wheels to hub, 4 needed for each wheel]
+[6-32 x 3/8" screws for attaching wheels to hub, 4 needed for each wheel](https://www.mcmaster.com/90604a146)
 
 ***
