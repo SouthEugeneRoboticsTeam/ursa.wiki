@@ -1,7 +1,13 @@
+### ESP32
+The brains of our system is an ESP32 microcontroller development board w/ 2.4 GHz Dual Core, WiFi and Bluetooth.
+
+[Amazon link for a set of 2 for $7.99, although only 1 is needed](https://www.amazon.com/gp/product/B07PP1R8YK/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1)
+
+***
 ### Stepper motors
 Stepper motors are great options for a self balancing robot because they can have high torque and precision without a gearbox, and move in precisely controllable steps so no encoders are necessary for exact movements. 
 
-[One reference about stepper motors.](https://learn.adafruit.com/all-about-stepper-motors/types-of-steppers)
+[One reference about stepper motors](https://learn.adafruit.com/all-about-stepper-motors/types-of-steppers)
 
 [amazon link to 10 for $76](https://www.amazon.com/Stepper-Motor-Bipolar-Torque-Printer/dp/B07FVFQXXB)
 
