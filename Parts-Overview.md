@@ -36,7 +36,7 @@ Although the ESP32 can operate with an input voltage greater than 5v, we have fo
 ### Voltage divider
 To allow the ESP32 to measure the voltage remaining in the batteries, a voltage divider is needed to drop the power of the 8 AA batteries to a maximum of 3.3v (the maximum input allowed by the ESP32). A divider using 10kohm and 26.7kohm resistors works well, but other values could work as well, as long as the ratio is appropriate for dropping the maximum 12v output of the batteries to no more than 3.3v, and the overall resistance is fairly high so that excess power is not wasted by the divider.
 
-[10kohm](https://www.amazon.com/EDGELEC-Resistor-Tolerance-Resistance-Optional/dp/B07HDGX5LM/ref=sr_1_4?keywords=resistors+10k&qid=1569266025&s=gateway&sr=8-4) and [26.7kohm](https://www.amazon.com/EDGELEC-Resistor-Tolerance-Resistance-Optional/dp/B07HDG759H/ref=sr_1_4?keywords=resistors%2B10k&qid=1569266025&s=gateway&sr=8-4&th=1) resistors -- enough for 100 robots!
+[10kohm](https://www.amazon.com/EDGELEC-Resistor-Tolerance-Resistance-Optional/dp/B07HDGX5LM/ref=sr_1_4?keywords=resistors+10k&qid=1569266025&s=gateway&sr=8-4) and [26.7kohm](https://www.amazon.com/EDGELEC-Resistor-Tolerance-Resistance-Optional/dp/B07HDG759H/ref=sr_1_4?keywords=resistors%2B10k&qid=1569266025&s=gateway&sr=8-4&th=1) resistors -- with only one of each needed, that's enough for 100 robots!
 
 ***
 ### Hubs and wheels
