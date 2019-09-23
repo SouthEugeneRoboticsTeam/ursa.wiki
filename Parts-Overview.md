@@ -1,4 +1,4 @@
-### stepper motors
+### Stepper motors
 Stepper motors are great options for a self balancing robot because they can have high torque and precision without a gearbox, and move in precisely controllable steps so no encoders are necessary for exact movements. 
 
 [One reference about stepper motors.](https://learn.adafruit.com/all-about-stepper-motors/types-of-steppers)
@@ -6,7 +6,7 @@ Stepper motors are great options for a self balancing robot because they can hav
 [amazon link to 10 for $76](https://www.amazon.com/Stepper-Motor-Bipolar-Torque-Printer/dp/B07FVFQXXB)
 
 ***
-### stepper drivers
+### Stepper drivers
 A microcontroller can't supply enough current to run a stepper directly from its digital pins. Some kind of driver chip is necessary. A chip with just two H-bridge motor drivers can be used to run a stepper motor if the microcontroller sends the right signals to make the motor step and the motor driver just amplifies the power.
 URSA uses a second kind of driver chip. It handles what signals to send to the motor and is controlled with a step pin and a direction pin. The microcontroller only needs to signal what direction the motor should go in, and send a pulse for every step. URSA uses an a4988 chip.
 
@@ -26,6 +26,6 @@ Although the ESP32 can operate with an input voltage greater than 5v, we have fo
 
 ***
 ### Hubs and wheels
-Here's a nice [hub](https://www.servocity.com/770-set-screw-hubs) for connecting the stepper motor to a [wheel]
+Here are some nice [hubs](https://www.servocity.com/770-set-screw-hubs) ($4.99 each) for connecting wheels to the stepper motors. The 5mm bore works well with the 4.5mm shaft of the stepper. We've used 4" diameter [wheels](https://www.servocity.com/4-00-precision-disk-wheels) ($5.99 for a set of two). Other wheels will certainly work, but you'll want something with a good grip -- slipping makes self-balancing impossible.
 
 ***
