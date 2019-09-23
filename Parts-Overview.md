@@ -22,10 +22,14 @@ Although the ESP32 can operate with an input voltage greater than 5v, we have fo
 
 [UBEC datasheet](https://cdn-shop.adafruit.com/datasheets/MP2307_r1.9.pdf)
 
-[amazon link $8.99](https://www.amazon.com/gp/product/B00VI0L94C/ref=ppx_yo_dt_b_asin_title_o02_s01?ie=UTF8&psc=1)
+[amazon link for UBEC, $8.99](https://www.amazon.com/gp/product/B00VI0L94C/ref=ppx_yo_dt_b_asin_title_o02_s01?ie=UTF8&psc=1)
 
 ***
 ### Hubs and wheels
-Here are some nice [hubs](https://www.servocity.com/770-set-screw-hubs) ($4.99 each) for connecting wheels to the stepper motors. The 5mm bore works well with the 4.5mm shaft of the stepper. We've used 4" diameter [wheels](https://www.servocity.com/4-00-precision-disk-wheels) ($5.99 for a set of two). Other wheels will certainly work, but you'll want something with a good grip -- slipping makes self-balancing impossible.
+Quality hubs are needed to connect the wheels to the shaft of the stepper motor. A hub with a 5mm bore works well with the 4.5mm shaft of the stepper. We've used 4" diameter, but other diameters would probably work as well. You'll want something with a good grip -- slipping makes self-balancing impossible.
+
+[hubs at $4.99 each, 2 needed](https://www.servocity.com/770-set-screw-hubs)
+
+[wheels at $5.99 for a pack of 2](https://www.servocity.com/4-00-precision-disk-wheels)
 
 ***
