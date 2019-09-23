@@ -59,6 +59,12 @@ Power for the circuit comes from 8 rechargeable NiMH AA batteries. The weight of
 
 [8 AA NiMH batteries and charger for $24.99](https://www.amazon.com/EBL-2800mAh-Rechargeable-Batteries-Battery/dp/B00M2RA8XS/ref=sr_1_9?keywords=8+battery+aa+charger&qid=1569265425&s=gateway&sr=8-9)
 
+*** 
+### Plugs
+It's handy to be able to unplug the battery cases to load/unload batteries. In addition, a plug makes it convenient to disconnect the UBEC from the ESP32 while using the USB to upload the code (the +5V pin on the ESP32 can back-power the circuit and draw too much power -- always disconnect the UBEC from the ESP32 before plugging in the USB).
+
+[small plugs, $5.49 for a set of 10](https://www.amazon.com/yueton-Pairs-Pins-Female-Connector/dp/B013L9N7KQ/ref=sr_1_3?keywords=2-pin+JST+SM+Plug+%2B+Receptacle+Cable+Set&qid=1569270943&s=gateway&sr=8-3), to disconnect the battery packs (2 needed) and to disconnect the UBEC from the ESP32 (1 needed)
+
 ***
 ### 3D printed shell
 To hold everything together, a 3D printed shell is needed. Files will be posted soon.
