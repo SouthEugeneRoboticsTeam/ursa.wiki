@@ -24,6 +24,10 @@ URSA uses a second kind of driver chip. It handles what signals to send to the m
 
 [amazon link to 5 for $9.99](https://www.amazon.com/ELEGOO-Stepstick-Stepper-Printer-Robotics/dp/B01GJJGRF2/)
 
+Voltage spikes in the power can lead to motors that stall, and even damage to the driver boards. These spikes can be minimized by adding a capacitor of 100microF or larger.
+
+[100uF capacitor](https://www.amazon.com/Adafruit-100uF-16V-Electrolytic-Capacitors/dp/B00XW2LH7I/ref=sr_1_3?keywords=capacitor+100uF+16v&qid=1569267522&s=gateway&sr=8-3), $6.24 for 10, but only 1 needed.
+
 ***
 ### UBEC (Universal Battery Elimination Circuit)
 Although the ESP32 can operate with an input voltage greater than 5v, we have found that connecting it directly to the AA batteries causes the voltage regulator on the ESP32 to quickly overheat (even with a heat sink attached) and cause general wonkiness. Dropping the ESP32 input voltage to 5v resolved the problem. Although using a linear voltage regulator would do the trick, it would be less efficient (and a bigger battery drain) than the switching regulator in a UBEC.
