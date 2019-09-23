@@ -26,7 +26,7 @@ Although the ESP32 can operate with an input voltage greater than 5v, we have fo
 
 ***
 ### Hubs and wheels
-Quality hubs are needed to connect the wheels to the shaft of the stepper motor. A hub with a 5mm bore works well with the 4.5mm shaft of the stepper. We've used 4" diameter, but other diameters would probably work as well. You'll want something with a good grip -- slipping makes self-balancing impossible.
+Quality hubs are needed to connect the wheels to the shaft of the stepper motor. A hub with a 5mm bore works well with the 4.5mm shaft of the stepper. We used 4" diameter wheels, but other diameters would probably work as well. You'll want something with a good grip -- slipping makes self-balancing impossible.
 
 [hubs at $4.99 each, 2 needed](https://www.servocity.com/770-set-screw-hubs)
 
