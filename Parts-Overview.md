@@ -1,10 +1,10 @@
-### ESP32 X1
+### ESP32 x1
 The brains of our system is an ESP32 microcontroller development board which has a dual core processor and integrated WiFi and Bluetooth.
 
-[Amazon link for a set of 2 for $7.99, although only 1 is needed](https://www.amazon.com/gp/product/B07PP1R8YK/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1)
+search for esp32 on amazon
 
 ***
-### Stepper motors X2
+### Stepper motors x2
 Stepper motors are great options for a self balancing robot because they can have high torque and precision without a gearbox, and move in precisely controllable steps so no encoders are necessary for exact movements. [Here's a good general reference about stepper motors.](https://learn.adafruit.com/all-about-stepper-motors/types-of-steppers) We use Nema17 motors with torques around 65 oz-in (0.46 NM). The steppers should have around 200 steps per revolution, since if the motor has a lot fewer steps, it has fewer positions it can turn to and one step makes the wheel move too much and there isn't enough precision over position.
 
 
@@ -13,7 +13,7 @@ Stepper motors are great options for a self balancing robot because they can hav
 [M3 x 8mm screws for attaching motors, 4 needed for each motor](https://www.mcmaster.com/91440a113)
 
 ***
-### Stepper drivers X2
+### Stepper drivers x2
 A microcontroller can't supply enough current to run a stepper directly from its digital pins. Some kind of driver chip is necessary. A chip with just two H-bridge motor drivers can be used to run a stepper motor if the microcontroller sends the right signals to make the motor step and the motor driver just amplifies the power.
 URSA uses a second kind of driver chip. It handles what signals to send to the motor and is controlled with a step pin and a direction pin. The microcontroller only needs to signal what direction the motor should go in, and send a pulse for every step. URSA uses an a4988 chip ([datasheet](https://www.pololu.com/file/0J450/A4988.pdf), and a [good reference](https://lastminuteengineers.com/a4988-stepper-motor-driver-arduino-tutorial/)).
 
@@ -24,7 +24,7 @@ Voltage spikes in the power can lead to motors stalling, and even damage to the 
 [100uF capacitor](https://www.amazon.com/Adafruit-100uF-16V-Electrolytic-Capacitors/dp/B00XW2LH7I/ref=sr_1_3?keywords=capacitor+100uF+16v&qid=1569267522&s=gateway&sr=8-3), $6.24 for 10, but only 1 needed.
 
 ***
-### UBEC (Universal Battery Elimination Circuit) X1
+### UBEC (Universal Battery Elimination Circuit) x1
 Although the ESP32 can operate with an input voltage greater than 5v, we have found that connecting it directly to the AA batteries causes the voltage regulator on the ESP32 to quickly overheat (even with a heat sink attached) and cause general wonkiness. Dropping the ESP32 input voltage to 5v resolved the problem. Although using a linear voltage regulator would do the trick, it would be less efficient (and a bigger battery drain) than the switching regulator in a UBEC ([UBEC datasheet](https://cdn-shop.adafruit.com/datasheets/MP2307_r1.9.pdf)).
 
 [amazon link for UBEC, $8.99](https://www.amazon.com/gp/product/B00VI0L94C/ref=ppx_yo_dt_b_asin_title_o02_s01?ie=UTF8&psc=1)
@@ -36,7 +36,7 @@ To allow the ESP32 to measure the voltage remaining in the batteries, a voltage 
 [10kohm](https://www.amazon.com/EDGELEC-Resistor-Tolerance-Resistance-Optional/dp/B07HDGX5LM/ref=sr_1_4?keywords=resistors+10k&qid=1569266025&s=gateway&sr=8-4) and [26.7kohm](https://www.amazon.com/EDGELEC-Resistor-Tolerance-Resistance-Optional/dp/B07HDG759H/ref=sr_1_4?keywords=resistors%2B10k&qid=1569266025&s=gateway&sr=8-4&th=1) resistors -- with only one of each needed, that's enough for 100 robots!
 
 ***
-### Hubs and wheels X2
+### Hubs and wheels x2
 Quality hubs are needed to connect the wheels to the shaft of the stepper motor. A hub with a 5mm bore works well with the 4.5mm shaft of the stepper. We used 4" diameter wheels, but other diameters would probably work as well. You'll want something with a good grip -- slipping makes self-balancing impossible.
 
 [hubs at $4.99 each, 2 needed](https://www.servocity.com/770-set-screw-hubs)
