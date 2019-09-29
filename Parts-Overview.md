@@ -17,7 +17,7 @@ Stepper motors are great options for a self balancing robot because they can hav
 A microcontroller can't supply enough current to run a stepper directly from its digital pins. Some kind of driver chip is necessary. A chip with just two H-bridge motor drivers can be used to run a stepper motor if the microcontroller sends the right signals to make the motor step and the motor driver just amplifies the power.
 URSA uses a second kind of driver chip. It handles what signals to send to the motor and is controlled with a step pin and a direction pin. The microcontroller only needs to signal what direction the motor should go in, and send a pulse for every step. URSA uses an a4988 chip ([datasheet](https://www.pololu.com/file/0J450/A4988.pdf), and a [good reference](https://lastminuteengineers.com/a4988-stepper-motor-driver-arduino-tutorial/)).
 
-[amazon link to 5 for $9.99](https://www.amazon.com/ELEGOO-Stepstick-Stepper-Printer-Robotics/dp/B01GJJGRF2/)
+[amazon link to 5 for $8.99](https://www.amazon.com/HiLetgo-Stepstick-Stepper-Printer-Compatible/dp/B07BND65C8/)
 
 Voltage spikes in the power can lead to motors stalling, and even damage to the driver boards. These spikes can be minimized by adding a capacitor of 100microF or larger.
 
