@@ -24,6 +24,9 @@ Voltage spikes in the power can lead to motors stalling, and even damage to the 
 [100uF capacitor](https://www.amazon.com/Adafruit-100uF-16V-Electrolytic-Capacitors/dp/B00XW2LH7I/ref=sr_1_3?keywords=capacitor+100uF+16v&qid=1569267522&s=gateway&sr=8-3), $6.24 for 10, but only 1 needed.
 
 ***
+### MPU6050 (acceleration and rotation sensor) x1
+This sensor is used to calculate what angle the robot is leaning at-essential information for staying balanced.
+***
 ### UBEC (Universal Battery Elimination Circuit) x1
 Although the ESP32 can operate with an input voltage greater than 5v, we have found that connecting it directly to the AA batteries causes the voltage regulator on the ESP32 to quickly overheat (even with a heat sink attached) and cause general wonkiness. Dropping the ESP32 input voltage to 5v resolved the problem. Although using a linear voltage regulator would do the trick, it would be less efficient (and a bigger battery drain) than the switching regulator in a UBEC ([UBEC datasheet](https://cdn-shop.adafruit.com/datasheets/MP2307_r1.9.pdf)).
 
